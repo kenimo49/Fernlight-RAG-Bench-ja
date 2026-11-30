@@ -4,6 +4,7 @@
 
 - `design/` 会社の設定・文書の一覧と汚れの割り当て・データの形式・採点の規則・名前の確認
 - `graph/facts.csv` 質問の答えになる事実 (先に作る)
-- `corpus/dirty/src/` 汚れあり版の原稿 (見本: D02 旅費規程 現行 / D03 旧版 / D07 改正のお知らせ)
+- `corpus/dirty/files/` 汚れあり版の文書 (配る形: Word・Excel・PDF・社内ポータルの HTML)
+- `build/src/` 文書を作るための原稿 (配らない)、`build/make_corpus.py` 原稿から配る形を作る
 
 すべて架空の会社・人物・製品。

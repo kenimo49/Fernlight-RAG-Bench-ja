@@ -55,14 +55,21 @@ edges.csv: `src, rel, dst, doc_id, valid_from, valid_to, explicit`
 意図した食い違いと作成ミスを区別するための台帳。汚れなし版・1種類ずつの版は、この台帳から作る。
 
 ```json
-{"dirt_id": "X0007", "kind": "OVR", "doc_id": "D02", "span": [10234, 10301],
- "related": [{"doc_id": "D02", "span": [8120, 8890], "role": "上書きされる別表第2"}],
+{"dirt_id": "X0001", "kind": "OVR", "doc_id": "D02", "loc": {"article": "附則第3項"},
+ "quote": "当分の間、同表に定める額の8割に相当する額とする",
+ "related": [{"doc_id": "D02", "loc": {"article": "別表第2"}, "role": "上書きされる別表"}],
  "fact_ids": ["F0145"], "qa_ids": ["Q0031", "Q0032"],
  "rule": "附則第3項が別表第2より優先 (2025-10-01 から当分の間)",
  "clean": "別表第2の値を 8 割の額に直接書き換え、附則第3項を削る"}
 ```
 
-`span` は変換済みテキスト (`corpus/*/text/<doc_id>.txt`) の文字位置 (0 始まり、終わりを含まない)。
+根拠の場所は文字位置でなく **原本の中の位置 + 根拠の文字列 (quote)** で持つ。配るのは Word・Excel・PDF・ポータルの HTML だけで、テキストへの変換は使う人の仕事 (変換のしかたで文字位置が変わる)。
+
+| 原本 | `loc` の書き方 |
+|---|---|
+| docx / html | `{"article": "附則第3項"}` (条・項・見出し) |
+| pdf | `{"page": 2}` |
+| xlsx | `{"sheet": "権限表", "cell": "F21"}` |
 
 ## 4. 質問と正解 `qa/{dev,test}.jsonl`
 
@@ -73,7 +80,8 @@ edges.csv: `src, rel, dst, doc_id, valid_from, valid_to, explicit`
  "qtype": "multi_hop", "position": "table", "dirt": ["OVR", "TABLE", "ALIAS"],
  "answer": {"value": "20800", "unit": "円", "text": "1泊 20,800 円 (別表第2の 26,000 円の 8 割)"},
  "accepted": ["20800円", "20,800円", "2万800円"],
- "evidence": [{"doc_id": "D02", "span": [8120, 8890]}, {"doc_id": "D02", "span": [10234, 10301]}],
+ "evidence": [{"doc_id": "D02", "loc": {"article": "別表第2"}, "quote": "2級 | 6,500円 | 26,000円"},
+              {"doc_id": "D02", "loc": {"article": "附則第3項"}, "quote": "同表に定める額の8割に相当する額とする"}],
  "fact_ids": ["F0145"],
  "origin": "relation",
  "no_rag_correct": null}
@@ -93,8 +101,8 @@ edges.csv: `src, rel, dst, doc_id, valid_from, valid_to, explicit`
 ## 5. 予測 (利用者が自分の方法を足すとき) `results/<method>/<corpus>/run<N>.jsonl`
 
 ```json
-{"qa_id": "Q0031", "answer": "…", "retrieved": [{"doc_id": "D02", "span": [8000, 8900]}],
+{"qa_id": "Q0031", "answer": "…", "retrieved": [{"doc_id": "D02", "text": "取ったチャンクの本文"}],
  "abstained": false, "latency_ms": 2300, "cost_usd": 0.0012}
 ```
 
-`retrieved` は検索で取ったものを順位の順に。チャンクの切り方は自由で、採点は文字範囲の重なりで行う。
+`retrieved` は検索で取ったチャンクを順位の順に、本文ごと出す。チャンクの切り方・変換のしかたは自由で、採点は根拠の文字列 (quote) がチャンクに含まれるかで行う (空白・全角半角・表の区切りを正規化して照合)。
