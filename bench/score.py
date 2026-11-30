@@ -34,11 +34,12 @@ def score_answer(qa, ans):
     return {"correct": ok, "stale": stale, "abstained": has(a, ABSTAIN)}
 
 
-def score_retrieval(qa, retrieved):
-    if not qa["evidence"]:
+def score_retrieval(qa, retrieved, variant="dirty"):
+    evidence = qa.get("evidence_by_variant", {}).get(variant, qa["evidence"])
+    if not evidence:
         return None
     texts = [norm(r["text"]) for r in retrieved]
-    found = [any(norm(e["quote"]) in t for t in texts) for e in qa["evidence"]]
+    found = [any(norm(e["quote"]) in t for t in texts) for e in evidence]
     return {"recall": sum(found) / len(found), "all": all(found)}
 
 
@@ -59,7 +60,7 @@ def main():
             s = score_answer(qa, r.get("answer", ""))
             agg["correct"].append(s["correct"])
             agg["stale"].append(s["stale"])
-            rt = score_retrieval(qa, r["retrieved"]) if m not in ("none",) else None
+            rt = score_retrieval(qa, r["retrieved"], Path(a.dir).name) if m not in ("none",) else None
             if rt:
                 agg["recall"].append(rt["recall"])
                 agg["all"].append(rt["all"])

@@ -96,6 +96,7 @@ edges.csv: `src, rel, dst, doc_id, valid_from, valid_to, explicit`
 | origin | `relation` 関係表から作った / `document` 文書を読んで作った / `human` 人が書いた |
 | enumerate の answer | `{"items": ["…", "…"]}` |
 | unanswerable の answer | `{"unanswerable_kind": "near_topic" / "no_topic" / "old_version_only", "checked": "全文検索の語と確認日"}` |
+| evidence_by_variant | 版によって根拠の文字列が変わる質問だけ、`{"clean": [...]}` のように版ごとの根拠。無ければ `evidence` を使う |
 | no_rag_correct | 検索なしで正解できたか (測定後に入れる)。true の質問は結果の表で印を付ける |
 
 ## 5. 予測 (利用者が自分の方法を足すとき) `results/<method>/<corpus>/run<N>.jsonl`

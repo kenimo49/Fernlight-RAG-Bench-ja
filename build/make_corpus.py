@@ -190,7 +190,8 @@ def main():
     variant = sys.argv[1] if len(sys.argv) > 1 else "dirty"
     out_dir = ROOT / "corpus" / variant / "files"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for path in sorted(SRC.glob("D*.md")):
+    src = SRC if variant == "dirty" else ROOT / "build" / f"src_{variant}"  # 汚れなし版は build/src_clean
+    for path in sorted(src.glob("D*.md")):
         meta, body = read_src(path)
         fmt = meta["format"].split()[0]
         name = f"{meta['doc_id']}_{meta['title']}"
