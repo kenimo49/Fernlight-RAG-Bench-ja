@@ -1,0 +1,8 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D24,Document,リモートアクセス(VPN)接続手順(第3版),,,
+N_D24_S1,Article,リモートアクセス(VPN)接続手順(第3版) 1節(目的・対象者),,,
+N_D24_S2,Article,リモートアクセス(VPN)接続手順(第3版) 2節(接続先),,,
+N_D24_S3,Article,リモートアクセス(VPN)接続手順(第3版) 3節(認証方式),,,
+N_D24_S6,Article,リモートアクセス(VPN)接続手順(第3版) 6節(旧VPNクライアントの終了),,,
+N_D24_S11,Article,リモートアクセス(VPN)接続手順(第3版) 11節(利用ログの保管),,,
+N_D24_S13,Article,リモートアクセス(VPN)接続手順(第3版) 13節(研修期間中の仮パスワード),,,

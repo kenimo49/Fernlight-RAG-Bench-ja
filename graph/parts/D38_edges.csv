@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D38,OWNED_BY,N_DEPT_OSAKA,D38,,,1
+N_D38,REFERS_TO,N_D01_A12,D38,,,0
+N_D38,USES_SYSTEM,N_SYS_PORTAL,D38,,,1

@@ -1,0 +1,5 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D28,Document,受託開発 開発標準,,,
+N_D28_T1,Table,受託開発 開発標準 成果物一覧表,,,
+N_D28_A7,Article,受託開発 開発標準 第10条(障害への対応),,,
+N_DEPT_QA,Dept,品質保証部,QA,,

@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D17_A2,REFERS_TO,N_D01_A11,D17,2022-04-01,,1
+N_D17_A8,REFERS_TO,N_D17_A7,D17,2022-04-01,,1
+N_D17_A8,REFERS_TO,N_D17_A6,D17,2022-04-01,,1

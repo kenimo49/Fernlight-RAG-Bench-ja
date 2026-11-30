@@ -1,0 +1,10 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D25,Document,障害報告手順,,,
+N_D25_T1,Table,障害報告手順 重大度表,,,
+N_D25_S4,Article,障害報告手順 4節(顧客向けの報告),,,
+N_D25_S9,Article,障害報告手順 9節(受託案件の障害),,,
+N_D25_S12,Article,障害報告手順 12節(検知の経路),,,
+N_D25_S13,Article,障害報告手順 13節(ステータスページ),,,
+N_D25_S14,Article,障害報告手順 14節(ポストモーテム),,,
+N_DEPT_QA,Dept,品質保証部,QA,,
+N_DEPT_CS,Dept,カスタマーサクセス部,CS,,

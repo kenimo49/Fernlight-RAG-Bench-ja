@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D27,OWNED_BY,N_DEPT_IT,D27,,,1
+N_D27,USES_SYSTEM,N_SYS_HD,D27,,,1

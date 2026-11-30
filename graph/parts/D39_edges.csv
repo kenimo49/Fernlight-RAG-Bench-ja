@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D39,OWNED_BY,N_DEPT_FUKUOKA,D39,,,1
+N_D39,REFERS_TO,N_DEPT_GA_OLD,D39,,,0
+N_D39,REFERS_TO,N_D01_A18_2,D39,,,0

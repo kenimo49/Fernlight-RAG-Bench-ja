@@ -1,0 +1,5 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D29,Document,ノキシタ システム構成書,,,
+N_D29_T1,Table,ノキシタ システム構成書 構成要素表,,,
+N_PROD_NOKISHITA,System,ノキシタ,ノキシタ(SaaS);勤怠・申請承認のクラウドサービス,,
+N_DEPT_PROD,Dept,プロダクト部,,,

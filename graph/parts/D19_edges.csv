@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D19,OWNED_BY,N_DEPT_LEGAL,D19,,,1
+N_D19_A4,DEFINES,N_DEPT_LEGAL,D19,,,1
+N_D19_A8,USES_SYSTEM,N_SYS_HD,D19,,,1
+N_D19_A8,REFERS_TO,N_D09_A14,D19,,,1

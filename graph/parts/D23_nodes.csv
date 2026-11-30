@@ -1,0 +1,4 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D23,Document,VPN接続手順(第2版),,,
+N_D23_S2,Article,VPN接続手順(第2版) 2節(接続先),,,
+N_D23_S3,Article,VPN接続手順(第2版) 3節(認証方式),,,

@@ -1,0 +1,6 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D29,OWNED_BY,N_DEPT_PROD,D29,,,1
+N_D29,DEFINES,N_PROD_NOKISHITA,D29,,,1
+N_D29,REFERS_TO,N_D30,D29,,,1
+N_D29,REFERS_TO,N_D25,D29,,,1
+N_D29,REFERS_TO,N_D09,D29,,,1

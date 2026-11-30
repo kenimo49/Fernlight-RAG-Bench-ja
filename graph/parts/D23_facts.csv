@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F2300,VPN接続先(第2版),vpn.fl.example,,2021-10-01,2024-09-30,D23(旧版) 2節,N_D23_S2
+F2301,VPN認証方式(第2版),社員番号とパスワードのみ,,2021-10-01,2024-09-30,D23(旧版) 3節,N_D23_S3

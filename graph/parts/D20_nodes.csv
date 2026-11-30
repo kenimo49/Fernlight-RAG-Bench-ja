@@ -1,0 +1,9 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D20,Document,契約審査規程,,,
+N_D20_A4,Article,契約審査規程 第4条,,,
+N_D20_A5,Article,契約審査規程 第5条,,,
+N_D20_A6,Article,契約審査規程 第6条,,,
+N_D20_A7,Article,契約審査規程 第7条,,,
+N_D20_A9,Article,契約審査規程 第9条,,,
+N_D20_A12,Article,契約審査規程 第12条,,,
+N_SYS_ESIGN,System,電子契約システム,eサイン,,

@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D20,OWNED_BY,N_DEPT_LEGAL,D20,,,1
+N_D20_A6,USES_SYSTEM,N_SYS_ESIGN,D20,,,1
+N_D20_A9,REFERS_TO,N_D16,D20,,,1

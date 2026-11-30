@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D35,OWNED_BY,N_DEPT_HRGA,D35,,,1
+N_D35,OVERRIDES,N_D02_T2,D35,2025-10-01,,1
+N_D35,REFERS_TO,N_D02_SUP3,D35,,,1

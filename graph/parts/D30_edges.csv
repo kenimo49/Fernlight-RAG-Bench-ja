@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D30,OWNED_BY,N_DEPT_PROD,D30,,,1
+N_D30,SUPERSEDES,N_D31,D30,2025-04-01,,1
+N_D30,REFERS_TO,N_D25,D30,,,1

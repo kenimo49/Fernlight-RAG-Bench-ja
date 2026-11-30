@@ -1,0 +1,9 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D14,Document,人事異動規程,,,
+N_D14_A1,Article,人事異動規程 第1条,,,
+N_D14_A4,Article,人事異動規程 第4条,,,
+N_D14_A6,Article,人事異動規程 第6条,,,
+N_D14_A7,Article,人事異動規程 第7条,,,
+N_D14_T1,Table,人事異動規程 別表,,,
+N_D01_A6,Article,就業規則 第6条,,,
+N_D01_SUP_R3,Article,就業規則 附則(令和3年規程第7号),,,
