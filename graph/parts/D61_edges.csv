@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D61,OWNED_BY,N_DEPT_ACC,D61,,,1
+N_D61,USES_SYSTEM,N_SYS_EX,D61,,,1
+N_D61,REFERS_TO,N_D18_A9,D61,,,1
+N_D61,USES_SYSTEM,N_SYS_HD,D61,,,1

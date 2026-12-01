@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D54,OWNED_BY,N_DEPT_CS,D54,,,1
+N_D54,REFERS_TO,N_D41,D54,,,1
+N_D54,USES_SYSTEM,N_PROD_NOKISHITA,D54,,,1
+N_D54,REFERS_TO,N_D26,D54,,,1

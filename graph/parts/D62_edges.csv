@@ -1,0 +1,6 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D62,OWNED_BY,N_DEPT_PROD,D62,,,1
+N_D62,REFERS_TO,N_D30,D62,,,1
+N_D62,REFERS_TO,N_D08,D62,,,1
+N_D62,USES_SYSTEM,N_SYS_KT,D62,,,1
+N_D62,REFERS_TO,N_D26,D62,,,1

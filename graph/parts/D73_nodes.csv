@@ -1,0 +1,4 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D73,Document,受託案件プロジェクト計画書(みなと台市勤怠システム導入),,,
+N_D73_T1,Table,D73マスタ設定別表(みなと台市様の規程),,,
+N_DEPT_DEV1,Dept,開発第1部,公共,,

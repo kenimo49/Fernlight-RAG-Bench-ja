@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F6000,在宅勤務手当改定のお知らせ掲載日,2024-03-18,,2024-03-18,2024-03-18,D60,N_D60
+F6001,在宅勤務手当の新額の適用開始月,2024年4月分,,2024-04-01,,D60,N_D60;N_D13_T1

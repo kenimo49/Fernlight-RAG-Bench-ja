@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D59,OWNED_BY,N_DEPT_IT,D59,,,1
+N_D59,REFERS_TO,N_D24,D59,,,1
+N_D59,REFERS_TO,N_D23,D59,,,1
+N_D59,USES_SYSTEM,N_SYS_HD,D59,,,1

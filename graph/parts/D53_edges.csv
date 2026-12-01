@@ -1,0 +1,6 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D53,OWNED_BY,N_DEPT_PROD,D53,,,1
+N_D53,REFERS_TO,N_D30,D53,,,1
+N_D53,REFERS_TO,N_D08,D53,,,1
+N_D53,REFERS_TO,N_D26,D53,,,1
+N_D53,REFERS_TO,N_D29,D53,,,1

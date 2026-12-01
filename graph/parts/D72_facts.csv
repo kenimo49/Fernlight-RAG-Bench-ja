@@ -1,0 +1,5 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F7200,KTB(勤怠集計バッチ)の日次実行時刻,01:00,,2025-07-01,,D72 4節,N_D72;N_SYS_KTB
+F7201,KTB(勤怠集計バッチ)の月次実行時刻,毎月1日03:00,,2025-07-01,,D72 4節,N_D72;N_SYS_KTB
+F7202,KTBのリトライ回数・間隔,最大3回・10分間隔,,2025-07-01,,D72 5節,N_D72;N_SYS_KTB
+F7203,KTB出力先の参照部署,人事総務部(月次給与計算で参照),,2025-07-01,,D72 6節,N_D72;N_DEPT_HRGA
