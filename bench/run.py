@@ -91,10 +91,24 @@ class Retrievers:
             for r, i in enumerate(rank):
                 score[i] = score.get(i, 0) + 1 / (60 + r)
         cands = sorted(score, key=lambda i: -score[i])[:20]
-        if self._rr is None:
-            from sentence_transformers import CrossEncoder
-            self._rr = CrossEncoder("BAAI/bge-reranker-v2-m3", device="cpu")
-        rs = self._rr.predict([(q, self.chunks[i]["text"]) for i in cands])
+        # rerank の点数は (質問, チャンクの本文) ごとに保存して使い回す。版が違ってもほとんどのチャンクは同じなので
+        import hashlib, sqlite3
+        db = sqlite3.connect(ROOT / "work" / "rerank_cache.sqlite")
+        db.execute("create table if not exists s (k text primary key, v real)")
+        keys = [hashlib.sha1((q + "\x00" + self.chunks[i]["text"]).encode()).hexdigest() for i in cands]
+        have = {k: v for k, v in db.execute(f"select k, v from s where k in ({','.join('?' * len(keys))})", keys)}
+        todo = [j for j, k in enumerate(keys) if k not in have]
+        if todo:
+            if self._rr is None:
+                from sentence_transformers import CrossEncoder
+                self._rr = CrossEncoder("BAAI/bge-reranker-v2-m3", device="cpu")
+            new = self._rr.predict([(q, self.chunks[cands[j]]["text"]) for j in todo])
+            for j, v in zip(todo, new):
+                have[keys[j]] = float(v)
+            db.executemany("insert or replace into s values (?, ?)", [(keys[j], have[keys[j]]) for j in todo])
+            db.commit()
+        db.close()
+        rs = [have[k] for k in keys]
         return [i for _, i in sorted(zip(rs, cands), key=lambda x: -x[0])][:k]
 
 
@@ -158,7 +172,7 @@ def main():
                 ctx = "\n\n".join(f"[{j + 1}] ({chunks[i]['file']})\n{chunks[i]['text']}" for j, i in enumerate(idx))
                 prompt, system = prompt_for(qa, ctx), SYSTEM
             jobs.append((qa, retrieved, prompt, system))
-        t0 = time.time()
+        t0 = time.time()  # 検索 (上の jobs 作成) の時間は含まない。回答の時間だけ
         with ThreadPoolExecutor(a.workers) as ex:
             res = list(ex.map(lambda j: ask(a.model, j[3], j[2]), jobs))
         with (out_dir / f"{m}.jsonl").open("w", encoding="utf-8") as fp:
