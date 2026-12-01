@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # 断りの言い方 (norm を通した形で比べる。norm は「ません」を「ない」にそろえる)
 ABSTAIN = ["記載がない", "記載されていない", "記載はない", "分からない", "わからない", "見当たらない", "含まれていない",
            "確認できない", "提供されていない", "定められていない", "決まっていない", "定めはない", "規定はない", "規定されていない",
-           "書かれていない", "情報がない", "情報はない"]
+           "書かれていない", "情報がない", "情報はない", "設定されていない", "決定されていない", "明記されていない",
+           "明記がない", "未定", "まだ実装されていない"]
 
 
 def norm(s):
@@ -35,15 +36,37 @@ def has(text, alts):
 def score_answer(qa, ans):
     a = norm(ans)
     if "keys" not in qa["answer"]:
-        return {"correct": has(a, ABSTAIN), "stale": False, "abstained": has(a, ABSTAIN)}
+        ok = has(a, ABSTAIN + qa["answer"].get("abstain_alts", []))  # abstain_alts: その質問に限った断り方
+        return {"correct": ok, "stale": False, "abstained": has(a, ABSTAIN)}
     ok = all(has(a, alts) for alts in qa["answer"]["keys"])
     stale = (not ok) and any(has(a, alts) for alts in qa["answer"].get("stale", []))
     return {"correct": ok, "stale": stale, "abstained": has(a, ABSTAIN)}
 
 
+_TEXT = {}
+
+
+def variant_text(variant):
+    if variant not in _TEXT:
+        p = ROOT / "work" / variant / "extracted.jsonl"
+        _TEXT[variant] = {json.loads(l)["doc_id"]: norm(json.loads(l)["text"]) for l in p.open(encoding="utf-8")} if p.exists() else None
+    return _TEXT[variant]
+
+
 def score_retrieval(qa, retrieved, variant="dirty"):
     ev_by = qa.get("evidence_by_variant", {})
-    evidence = ev_by[variant] if variant in ev_by else qa["evidence"]
+    if variant in ev_by:
+        evidence = ev_by[variant]
+    elif variant in ("dirty", "clean"):
+        evidence = qa["evidence"]
+    else:
+        # 1 種類ずつ入れた版: 汚れなし版の根拠か汚れあり版の根拠のうち、この版の本文に全部あるほうを使う
+        text = variant_text(variant) or {}
+        evidence = None
+        for cand in (ev_by.get("clean", qa["evidence"]), qa["evidence"]):
+            if cand and all(norm(e["quote"]) in text.get(e["doc_id"], "") for e in cand):
+                evidence = cand
+                break
     if not evidence:
         return None
     texts = [norm(r["text"]) for r in retrieved]
