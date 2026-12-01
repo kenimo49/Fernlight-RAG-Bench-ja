@@ -1,4 +1,6 @@
-# 架空企業の社内文書で RAG の弱点を診断するデータセット (v0.1)
+# Fernlight-RAG-Bench-ja
+
+架空企業の社内文書で RAG の弱点を診断する日本語データセット (v0.1)
 
 > 「廃止済みの規程や、改定前の手順書をもとに回答する」
 > 「社内だけで通じる略語・コードネーム」
@@ -128,3 +130,5 @@ A Japanese dataset for diagnosing where RAG systems fail on messy internal compa
 With Claude Haiku as the answerer, accuracy dropped from clean to dirty by 7.4 points for vector search (p=.001), 4.9 for BM25 (p=.005), 1.6 for BM25+vector+rerank (n.s.), and 2.5 for full-context (p=.06). Retrieval recall did not drop; the losses came from answering with outdated or near-duplicate passages.
 
 Data: CC BY 4.0. Code: MIT. Everything about Fernlight Inc. is fictional.
+
+Repository: https://github.com/kenimo49/Fernlight-RAG-Bench-ja

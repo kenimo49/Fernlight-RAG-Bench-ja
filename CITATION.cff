@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "このデータセットを使ったときは、次のように引用してください。"
-title: "架空企業の社内文書で RAG の弱点を診断するデータセット (Fernlight internal documents RAG benchmark)"
+title: "Fernlight-RAG-Bench-ja: 架空企業の社内文書で RAG の弱点を診断する日本語データセット"
 version: "0.1.0"
 date-released: "2026-12-02"
 authors:
   - family-names: "Imoto"
     given-names: "Ken"
 license: CC-BY-4.0
-repository-code: "https://github.com/kenimo49/jp-company-docs-bench"
+repository-code: "https://github.com/kenimo49/Fernlight-RAG-Bench-ja"
 keywords:
   - RAG
   - retrieval-augmented generation
