@@ -2,6 +2,8 @@
 
 架空企業の社内文書で RAG の弱点を診断する日本語データセット (v0.1)
 
+Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja
+
 > 「廃止済みの規程や、改定前の手順書をもとに回答する」
 > 「社内だけで通じる略語・コードネーム」
 > 「ドキュメント中の表に書かれているが回答できなかった」
