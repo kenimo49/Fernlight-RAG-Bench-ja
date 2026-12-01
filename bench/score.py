@@ -35,7 +35,8 @@ def score_answer(qa, ans):
 
 
 def score_retrieval(qa, retrieved, variant="dirty"):
-    evidence = qa.get("evidence_by_variant", {}).get(variant, qa["evidence"])
+    ev_by = qa.get("evidence_by_variant", {})
+    evidence = ev_by[variant] if variant in ev_by else qa["evidence"]
     if not evidence:
         return None
     texts = [norm(r["text"]) for r in retrieved]

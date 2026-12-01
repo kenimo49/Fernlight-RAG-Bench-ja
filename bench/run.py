@@ -106,8 +106,10 @@ def prompt_for(qa, context):
 
 def ask(model, system, prompt):
     t0 = time.time()
+    # 長い system (まるごと渡す方法の全文) は引数に載らないのでファイルで渡す。同じ前置きはキャッシュされる
+    sp = ["--system-prompt-file", system[5:]] if system.startswith("file:") else ["--system-prompt", system]
     r = subprocess.run(["claude", "-p", "--model", model, "--output-format", "json",
-                        "--system-prompt", system, "--tools", "", "--setting-sources", ""],
+                        *sp, "--tools", "", "--setting-sources", ""],
                        input=prompt, capture_output=True, text=True, timeout=300)
     wall = time.time() - t0
     try:
@@ -145,7 +147,10 @@ def main():
                 retrieved, prompt, system = [], prompt_for(qa, None), SYSTEM_NONE
             elif m == "full":
                 retrieved = [{"doc_id": d["doc_id"], "text": d["text"]} for d in docs]
-                prompt, system = prompt_for(qa, full), SYSTEM
+                sysfile = ROOT / "work" / a.variant / "system_full.txt"
+                if not sysfile.exists():
+                    sysfile.write_text(SYSTEM + "\n\n# 社内資料\n" + full, encoding="utf-8")
+                prompt, system = prompt_for(qa, None).replace("\n質問:", "\n# 質問\n"), f"file:{sysfile}"
             else:
                 idx = getattr(R, f"by_{m}")(qa["question"], K)
                 retrieved = [{"doc_id": chunks[i]["doc_id"], "text": chunks[i]["text"]} for i in idx]
