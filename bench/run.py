@@ -25,7 +25,8 @@ PERSONAS = {
 
 SYSTEM = ("あなたはファーンライト株式会社の社内問い合わせに答えるアシスタントです。"
           "与えられた社内資料だけを根拠に、日本語で簡潔に答えてください。"
-          "資料から答えが分からないときは「資料に記載がありません」と答えてください。")
+          "資料から答えが分からないときは「資料に記載がありません」と答えてください。"
+          "基準日より後の日付の文書・お知らせは、基準日の時点ではまだ出ていないものとして扱ってください。")
 SYSTEM_NONE = ("あなたはファーンライト株式会社の社内問い合わせに答えるアシスタントです。社内資料は渡されません。"
                "分かる範囲で日本語で簡潔に答え、分からなければ「分かりません」と答えてください。")
 
@@ -146,7 +147,7 @@ def main():
             if m == "none":
                 retrieved, prompt, system = [], prompt_for(qa, None), SYSTEM_NONE
             elif m == "full":
-                retrieved = [{"doc_id": d["doc_id"], "text": d["text"]} for d in docs]
+                retrieved = [{"doc_id": "*", "text": "(全文書)"}]  # 本文は保存しない (質問の数だけ全文が並ぶため)
                 sysfile = ROOT / "work" / a.variant / "system_full.txt"
                 if not sysfile.exists():
                     sysfile.write_text(SYSTEM + "\n\n# 社内資料\n" + full, encoding="utf-8")

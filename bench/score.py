@@ -11,11 +11,18 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ABSTAIN = ["記載がありません", "記載されていません", "分かりません", "わかりません", "見当たりません", "含まれていません", "確認できません"]
+# 断りの言い方 (norm を通した形で比べる。norm は「ません」を「ない」にそろえる)
+ABSTAIN = ["記載がない", "記載されていない", "記載はない", "分からない", "わからない", "見当たらない", "含まれていない",
+           "確認できない", "提供されていない", "定められていない", "決まっていない", "定めはない", "規定はない", "規定されていない",
+           "書かれていない", "情報がない", "情報はない"]
 
 
 def norm(s):
     s = unicodedata.normalize("NFKC", s)
+    s = s.replace("**", "").replace("〜", "~").replace("～", "~")
+    # 丁寧形を普通形にそろえる (できます→できる、されません→されない、ありません→ない)
+    for a, b in (("ございません", "ない"), ("ありません", "ない"), ("あります", "ある"), ("りません", "らない"), ("ります", "る"), ("ません", "ない"), ("ます", "る")):
+        s = s.replace(a, b)
     s = re.sub(r"(\d),(?=\d{3})", r"\1", s)  # 20,800 → 20800
     s = re.sub(r"(\d+)万(\d*)円", lambda m: str(int(m.group(1)) * 10000 + int(m.group(2) or 0)) + "円", s)
     return re.sub(r"[\s|、]", "", s)
@@ -57,11 +64,13 @@ def main():
         recs = [json.loads(l) for l in f.open(encoding="utf-8")]
         agg = defaultdict(list)
         for r in recs:
+            if r["qa_id"] not in qas:
+                continue
             qa = qas[r["qa_id"]]
             s = score_answer(qa, r.get("answer", ""))
             agg["correct"].append(s["correct"])
             agg["stale"].append(s["stale"])
-            rt = score_retrieval(qa, r["retrieved"], Path(a.dir).name) if m not in ("none",) else None
+            rt = score_retrieval(qa, r["retrieved"], Path(a.dir).name) if m not in ("none", "full") else None
             if rt:
                 agg["recall"].append(rt["recall"])
                 agg["all"].append(rt["all"])
