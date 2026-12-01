@@ -1,0 +1,11 @@
+Copyright (c) 2026 Ken Imoto
+
+The data in this repository (corpus/, qa/, graph/, design/, docs/, results/)
+is licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). To view a copy of this license, visit
+https://creativecommons.org/licenses/by/4.0/
+
+The code (bench/, build/) is licensed under the MIT License (see LICENSE).
+
+Fernlight Inc. ("ファーンライト株式会社") and all persons, products and systems
+in the documents are fictional.

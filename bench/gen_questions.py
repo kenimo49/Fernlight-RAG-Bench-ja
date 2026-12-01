@@ -16,7 +16,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KIMI = Path(".")
 BASE_URL = "https://api.moonshot.ai/v1"
 PRICE = {"input": 3.0, "cached": 0.30, "output": 15.0}
 
@@ -52,12 +51,15 @@ P5 プロダクト部の一般社員 (4級)。本社勤務。2025年10月入社
 
 
 def load_key():
+    """環境変数 MOONSHOT_API_KEY か、リポジトリ直下の .env (commit しない) から読む"""
     if os.environ.get("MOONSHOT_API_KEY"):
         return os.environ["MOONSHOT_API_KEY"]
-    for line in (Path(".env")).read_text().splitlines():
-        if line.startswith("MOONSHOT_API_KEY="):
-            return line.split("=", 1)[1].strip().strip('"')
-    sys.exit("MOONSHOT_API_KEY がない")
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            if line.startswith("MOONSHOT_API_KEY="):
+                return line.split("=", 1)[1].strip().strip('"')
+    sys.exit("MOONSHOT_API_KEY がない (環境変数か .env に)")
 
 
 def ledger_rows():
