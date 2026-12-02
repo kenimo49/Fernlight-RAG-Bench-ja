@@ -42,6 +42,10 @@ configs:
   data_files:
   - split: test
     path: qrels/test.parquet
+  - split: dirty
+    path: qrels/dirty.parquet
+  - split: clean
+    path: qrels/clean.parquet
 - config_name: facts
   data_files:
   - split: train
@@ -229,6 +233,8 @@ Hugging Face の `qrels` (BEIR 形式) は、`qa/test.jsonl` の `evidence` に�
 
 - 質問を作るときに根拠にした文書だけが正解です。同じ値を書いた別の文書 (例: 議事録の決定と、それを取り込んだ規程の別表) を取ってきた方法は、正しく答えても再現率が低く出ます
 - 汚れあり版の根拠です。汚れなし版で根拠の文字列が無くなる質問が 83 問あります。汚れなし版の検索を採点するときは、`queries` の `evidence_clean_available` が false の質問を外すか、`evidence_clean` を使ってください (GitHub の `bench/score.py` は外しています)
+
+次の版では、`qrels` に split `dirty` と `clean` を足します。版ごとの根拠で作り、その版に根拠の無い質問は行を持ちません。split `test` は v0.1.0 と同じ形で残します。同じ事実を書いた別の箇所 (`qa/test-alt-evidence.jsonl`) も、確かめたものから `dirty` と `clean` に入れます。候補は `bench/alt_evidence.py` で作ります。`bench/score.py` と `bench/analyze.py` に `--no-alt` を付けると、v0.1.0 と同じ採点になります。
 
 ## 引用
 
