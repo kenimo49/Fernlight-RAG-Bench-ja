@@ -11,6 +11,7 @@
 """
 import csv
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -96,6 +97,10 @@ def main():
     for f in ("LICENSE", "LICENSE-DATA", "CITATION.cff"):
         shutil.copy(ROOT / f, OUT / f)
     shutil.copy(ROOT / "bench" / "hf_card.md", OUT / "README.md")
+    # カードが相対パスで参照する画像を同梱する
+    for img in re.findall(r"!\[[^\]]*\]\((?!https?://)([^)]+)\)", (OUT / "README.md").read_text(encoding="utf-8")):
+        (OUT / img).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / img, OUT / img)
     n = sum(1 for _ in OUT.rglob("*") if _.is_file())
     print(OUT, n, "files")
 
