@@ -1,0 +1,7 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 16000,
+  "price_per_mtok": [2.0, 0.10, 10.0],
+  "note": "単価は 100 万トークンあたり USD (入力 / キャッシュ / 出力)、2026-11-17 公表値。27.2 万トークンを超える入力は別単価だが、全文書は約 8 万トークンなので当たらない"
+}

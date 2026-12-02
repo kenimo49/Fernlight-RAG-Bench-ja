@@ -1,0 +1,8 @@
+{
+  "model": "kimi-k3.1-pro",
+  "base_url": "https://api.moonshot.ai/v1",
+  "api_key_env": "MOONSHOT_API_KEY",
+  "max_tokens": 16000,
+  "price_per_mtok": [2.0, 0.20, 10.0],
+  "note": "2 人目の判定役 (GPT との一致率を測る)。質問を作ったのも Kimi なので、gold の判定は甘くなりうる。キャッシュの単価は公表値が見つからず入力の 1/10 で見積もり"
+}
