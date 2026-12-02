@@ -9,14 +9,14 @@ import random
 from math import comb
 from pathlib import Path
 
-from score import score_answer, score_retrieval
+from score import load_alts, score_answer, score_retrieval
 
 ROOT = Path(__file__).resolve().parent.parent
 METHODS = ["bm25", "vector", "hybrid", "full"]
 CELLS_DIRT = ["ALIAS", "VER", "TABLE", "NEAR", "RENAME"]
 
 
-def load(name, run, variant, method, qas):
+def load(name, run, variant, method, qas, alts=None):
     p = ROOT / "results" / f"{name}-{run}" / variant / f"{method}.jsonl"
     if not p.exists():
         return None
@@ -27,7 +27,7 @@ def load(name, run, variant, method, qas):
             continue
         q = qas[r["qa_id"]]
         s = score_answer(q, r.get("answer", ""))
-        rt = score_retrieval(q, r["retrieved"], variant) if method not in ("none", "full") else None
+        rt = score_retrieval(q, r["retrieved"], variant, alts) if method not in ("none", "full") else None
         out[r["qa_id"]] = {**s, "recall": rt["recall"] if rt else None, "usd": r.get("usd_equiv") or 0, "wall": r.get("wall_s", 0)}
     return out
 
@@ -62,14 +62,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
     ap.add_argument("--qa", default="qa/test.jsonl")
+    ap.add_argument("--no-alt", action="store_true", help="代わりの根拠を使わない (v0.1.0 の採点)")
     a = ap.parse_args()
+    alts = {} if a.no_alt else load_alts()
     qas = {json.loads(l)["qa_id"]: json.loads(l) for l in (ROOT / a.qa).open(encoding="utf-8")}
     ids = sorted(qas)
     R = {}
     for run in ("run1", "run2"):
         for v in ("dirty", "clean"):
             for m in METHODS + ["none"]:
-                d = load(a.name, run, v, m, qas)
+                d = load(a.name, run, v, m, qas, alts)
                 if d:
                     R[(run, v, m)] = d
 

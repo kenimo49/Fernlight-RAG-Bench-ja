@@ -42,6 +42,10 @@ configs:
   data_files:
   - split: test
     path: qrels/test.parquet
+  - split: dirty
+    path: qrels/dirty.parquet
+  - split: clean
+    path: qrels/clean.parquet
 """ + "".join(f"- config_name: {n}\n  data_files:\n  - split: train\n    path: graph/{n}.parquet\n" for n in ["facts", "nodes", "edges"]) + "---\n"
 
 HF_USE = """
