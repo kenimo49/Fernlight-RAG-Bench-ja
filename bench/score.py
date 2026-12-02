@@ -1,6 +1,6 @@
 """採点: 検索 (根拠の文字列が取ったチャンクに含まれるか) と回答 (キーの文字列が回答に含まれるか)。
 
-使い方: python3 bench/score.py results/pilot1/dirty [--qa qa/dev.jsonl]
+使い方: python3 bench/score.py results/pilot1/dirty [--qa qa/dev.jsonl] [--no-alt]
 規則で決めているので、言い換えた正解を落とすことがある。落としたものは --show で目で確かめる。
 """
 import argparse
@@ -53,7 +53,20 @@ def variant_text(variant):
     return _TEXT[variant]
 
 
-def score_retrieval(qa, retrieved, variant="dirty"):
+def load_alts(path=ROOT / "qa" / "test-alt-evidence.jsonl"):
+    """根拠の代わりになる別の箇所 (issue #2)。{qa_id: {元の根拠の quote: [(代わりの quote, 確かめた版), ...]}}"""
+    alts = defaultdict(lambda: defaultdict(list))
+    if path.exists():
+        for l in path.open(encoding="utf-8"):
+            r = json.loads(l)
+            for a in r["alts"]:
+                alts[r["qa_id"]][a["ev_quote"]].append((a["quote"], a["variants"]))
+    return alts
+
+
+def score_retrieval(qa, retrieved, variant="dirty", alts=None):
+    """根拠ごとに、元の quote か代わりの quote (alts) のどれかが取ったチャンクにあれば取れたとする。
+    汚れあり版・汚れなし版では、その版で確かめた代わりだけを使う"""
     ev_by = qa.get("evidence_by_variant", {})
     if variant in ev_by:
         evidence = ev_by[variant]
@@ -70,7 +83,10 @@ def score_retrieval(qa, retrieved, variant="dirty"):
     if not evidence:
         return None
     texts = [norm(r["text"]) for r in retrieved]
-    found = [any(norm(e["quote"]) in t for t in texts) for e in evidence]
+    alt = (alts or {}).get(qa["qa_id"], {})
+    ok = lambda vs: variant in vs or variant not in ("dirty", "clean")  # noqa: E731
+    found = [any(norm(q) in t for q in [e["quote"], *(a for a, vs in alt.get(e["quote"], []) if ok(vs))] for t in texts)
+             for e in evidence]
     return {"recall": sum(found) / len(found), "all": all(found)}
 
 
@@ -79,7 +95,9 @@ def main():
     ap.add_argument("dir")
     ap.add_argument("--qa", default="qa/dev.jsonl")
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--no-alt", action="store_true", help="代わりの根拠を使わない (v0.1.0 の採点)")
     a = ap.parse_args()
+    alts = {} if a.no_alt else load_alts()
     qas = {json.loads(l)["qa_id"]: json.loads(l) for l in (ROOT / a.qa).open(encoding="utf-8")}
     rows = []
     for f in sorted(Path(a.dir).glob("*.jsonl")):
@@ -93,7 +111,7 @@ def main():
             s = score_answer(qa, r.get("answer", ""))
             agg["correct"].append(s["correct"])
             agg["stale"].append(s["stale"])
-            rt = score_retrieval(qa, r["retrieved"], Path(a.dir).name) if m not in ("none", "full") else None
+            rt = score_retrieval(qa, r["retrieved"], Path(a.dir).name, alts) if m not in ("none", "full") else None
             if rt:
                 agg["recall"].append(rt["recall"])
                 agg["all"].append(rt["all"])

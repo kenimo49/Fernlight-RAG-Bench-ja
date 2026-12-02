@@ -7,6 +7,7 @@
 - README に「用途と偏り」「回答の条件」「qrels の作り方」「引用 (BibTeX)」の節を足した。Hugging Face のカードにも同じ節が入る
 - 事前登録に、消えた commit と質問の sha256 の対応を追記した
 - この変更履歴を作った
+- qrels の取りこぼしと版の区別 ([#2](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/2)): qrels に split `dirty`・`clean` を足す仕組みを入れた (`test` は v0.1.0 のまま)。同じ事実を書いた別の箇所の候補を作る `bench/alt_evidence.py` を足し、採点が代わりの根拠も数えるようにした (`--no-alt` で v0.1.0 の採点)。候補 901 件 (180 問) の確認は #1 の仕組みで行う。公開済みのデータはまだ作り直していない
 
 ## v0.1.0 (2026-12-02)
 

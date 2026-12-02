@@ -3,7 +3,9 @@
 構成 (README.md の YAML の configs で読み分ける):
 - corpus   : 版ごとに split (clean / dirty / alias / ver / table / rename / dup)。bench/extract.py で取り出したテキスト
 - queries  : split test (367 問) と dev (24 問)
-- qrels    : split test。BEIR 形式 (query-id, corpus-id, score)。corpus-id は文書 ID (根拠のある文書が 1)
+- qrels    : BEIR 形式 (query-id, corpus-id, score)。corpus-id は文書 ID (根拠のある文書が 1)。
+             split dirty / clean は版ごとの根拠に、同じ事実を書いた別の文書 (qa/test-alt-evidence.jsonl) を足したもの。
+             その版に根拠の無い質問は行を持たない。split test は v0.1.0 と同じ (根拠を作った文書だけ、版を分けない)
 - facts / nodes / edges : 事実の表と関係表 (採点と作問の専用)
 - files/<版>/ : 配る原本 (Word・Excel・PDF・HTML)。datasets では読まず、そのまま置く
 
@@ -84,12 +86,27 @@ def main():
         rows, schema = queries(ROOT / p)
         write(rows, OUT / "queries" / f"{split}.parquet", schema)
     # qrels (BEIR 形式、文書単位)
+    qs = [json.loads(l) for l in (ROOT / "qa/test.jsonl").open(encoding="utf-8")]
     rows = []
-    for l in (ROOT / "qa/test.jsonl").open(encoding="utf-8"):
-        q = json.loads(l)
+    for q in qs:
         for doc in sorted({e["doc_id"] for e in q["evidence"]}):
             rows.append({"query-id": q["qa_id"], "corpus-id": doc, "score": 1})
     write(rows, OUT / "qrels" / "test.parquet")
+    alts = {}
+    p = ROOT / "qa" / "test-alt-evidence.jsonl"
+    if p.exists():
+        alts = {json.loads(l)["qa_id"]: json.loads(l)["alts"] for l in p.open(encoding="utf-8")}
+    for v in ("dirty", "clean"):
+        rows = []
+        for q in qs:
+            ev = q.get("evidence_by_variant", {}).get(v, q["evidence"])
+            if not ev:
+                continue
+            docs = {e["doc_id"] for e in ev}
+            docs |= {a["doc_id"] for a in alts.get(q["qa_id"], []) if v in a["variants"] and a["ev_quote"] in {e["quote"] for e in ev}}
+            for doc in sorted(docs):
+                rows.append({"query-id": q["qa_id"], "corpus-id": doc, "score": 1})
+        write(rows, OUT / "qrels" / f"{v}.parquet")
     # graph
     for name in ("facts", "nodes", "edges"):
         with (ROOT / "graph" / f"{name}.csv").open(newline="", encoding="utf-8") as f:
