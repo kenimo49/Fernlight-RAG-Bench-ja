@@ -12,6 +12,9 @@
   python3 bench/judge_answers.py dirty judge_gpt \
     --answers haiku-1=results/measure1-run1/dirty/full.jsonl,haiku-2=results/measure1-run2/dirty/full.jsonl,kimi=results/check_kimi/dirty/full.jsonl \
     [--extra Q1005,Q1020] [--sample 30] [--limit 1] [--dry] [--config config_kimi.json]
+
+#1 で使った --extra は bench/judge/extra_<variant>.txt (v0.1.0 で Claude Opus が「キーが狭いだけ」とした問)。
+  --extra "$(paste -sd, bench/judge/extra_dirty.txt)" --sample 30 で、results/judge_gpt/ と同じ問の組になる
 """
 import argparse
 import json
