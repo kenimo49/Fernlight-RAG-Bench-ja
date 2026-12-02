@@ -139,9 +139,9 @@ python3 bench/score.py results/myrun/dirty --qa qa/test.jsonl
 
 | 項目 | 値 |
 |---|---|
-| 回答のモデル | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`)。`bench/run.py` は `claude -p --model haiku` の別名で呼んでおり、2026-12-02 に別名がこの ID を指すことを確かめた。別名の指す先が変わると、同じコマンドで別のモデルを測ることになる |
+| 回答のモデル | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`)。`bench/run.py` は `claude -p --model haiku` の別名で呼んでおり、2026-12-02 に別名がこの ID を指すことを確かめました。別名の指す先が変わると、同じコマンドで別のモデルを測ることになります |
 | 呼び方 | `claude -p --model haiku --output-format json --system-prompt <指示> --tools "" --setting-sources ""` (道具なし、設定ファイルを読まない) |
-| 指示 | `bench/run.py` の `SYSTEM` (検索なしは `SYSTEM_NONE`)。資料だけを根拠に答える、分からなければ「資料に記載がありません」、基準日より後の文書は出ていないものとして扱う |
+| 指示 | `bench/run.py` の `SYSTEM` (検索なしは `SYSTEM_NONE`)。資料だけを根拠に答える・分からなければ「資料に記載がありません」と答える・基準日より後の文書は出ていないものとして扱う、の 3 点 |
 | 質問と一緒に渡すもの | 質問者の所属・役職・勤務地、基準日、取ってきたチャンク (まるごと渡す方法は全文書) |
 | チャンク | 文書ごとに 400 字ずつ、80 字重ね |
 | 検索 | BM25 (fugashi)・ベクトル (cl-nagoya/ruri-v3-310m)・hybrid (両方の上位 20 件を RRF、BAAI/bge-reranker-v2-m3 で並べ替え)。どれも上位 5 件を渡す |

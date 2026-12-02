@@ -85,13 +85,13 @@ bm25 / vector / hybrid を各版 1 回。比べる相手は測定 1 の汚れな
 
 # 追記 (2026-12-02、公開時): 照合のための情報
 
-上の 2 つの事前登録の本文は書いた時点のまま残し、照合に要る情報をここに足します。
+上の 2 つの事前登録の本文は書いた時点のまま残し、照合に要る情報をここに足す。
 
 ## 「原稿の版は commit c99b0ba」について
 
-公開前に履歴を書き直したため、commit c99b0ba はこの repo に残っていません。同じ原稿の版は **d7140ee** (`d7140ee3c80e4fef87d08cbebd1a8a4b6fa144df`) です。
+公開前に履歴を書き直したため、commit c99b0ba はこの repo に残っていない。同じ原稿の版は **d7140ee** (`d7140ee3c80e4fef87d08cbebd1a8a4b6fa144df`)。
 
-`build/src`・`build/src_clean`・`corpus/dirty`・`corpus/clean` は、d7140ee から v0.1.0 まで変わっていません (`git diff d7140ee v0.1.0 -- build/src build/src_clean corpus/dirty corpus/clean` が空)。
+`build/src`・`build/src_clean`・`corpus/dirty`・`corpus/clean` は、d7140ee から v0.1.0 まで変わっていない (`git diff d7140ee v0.1.0 -- build/src build/src_clean corpus/dirty corpus/clean` が空)。
 
 ## 質問の sha256 が 2 つある理由
 
@@ -101,6 +101,6 @@ bm25 / vector / hybrid を各版 1 回。比べる相手は測定 1 の汚れな
 | 測定 1 の結果 (results/measure1.md) | bb5dade | 同上 |
 | 事前登録 2・測定 1 の測り直し (results/measure1-v2.md)・測定 2・v0.1.0 | bacc537 | `79e507f07ee4a88251a5376a57276d4970b5790b8bfd1e8949d4b4972afc817f` |
 
-変わったのは事前登録 2 の「変更」に書いた内容です (汚れなし版での 35 問の判定によるキーと断り方の語の追加、Q1244 の質問文、汚れなし版の根拠)。問数は 367 問のままです。事前登録 2 には変更の内容を書きましたが、変更後の sha256 を書き漏らしていました。
+変わったのは事前登録 2 の「変更」に書いた内容 (汚れなし版での 35 問の判定によるキーと断り方の語の追加、Q1244 の質問文、汚れなし版の根拠)。問数は 367 問のまま。事前登録 2 には変更の内容を書いたが、変更後の sha256 を書き漏らしていた。
 
-同じ commit (bacc537) で `bench/score.py` の断りの言い方に語を足し、質問ごとの断り方 (`abstain_alts`) を読めるようにしました。直す前と後の結果は results/measure1.md と results/measure1-v2.md の両方に残しています。
+同じ commit (bacc537) で `bench/score.py` の断りの言い方に語を足し、質問ごとの断り方 (`abstain_alts`) を読めるようにした。直す前と後の結果は results/measure1.md と results/measure1-v2.md の両方に残している。
