@@ -184,15 +184,75 @@ python3 bench/score.py results/myrun/dirty --qa qa/test.jsonl
 - 汚れの種類ごとの質問は少なく (部署名の改称は 11 問)、種類ごとの効き目は方向を見る程度です
 - スキャンした PDF・画像だけの表・フォントの揺れなど、物理的な読みにくさは入れていません (ロードマップ)
 - 文書・質問・正解・採点はすべて LLM と規則で作ったもので、誤りが残っている可能性があります。見つけたら issue で教えてください
+- 版ごとの変更は [CHANGELOG.md](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/blob/main/CHANGELOG.md) に記録します
+- 評価データセットの作り方と、このデータで分かったこと・分からないことの読み方は、日本語の講座「[RAG評価データセットの作り方](https://kenimoto.dev/ja/learn/eval-dataset/)」にまとめています
+
+## 用途と偏り
+
+**向いている使い方**
+
+- 社内文書の RAG で、検索の方法・チャンクの切り方・rerank などを比べ、どの汚れで落ちるかを見る
+- 自社の文書を外に出せないときに、方法を選ぶ前の当たりを付ける
+- 評価の仕組み (検索と回答を分けた採点、質問者と基準日つきの質問) の見本にする
+
+**向いていない使い方**
+
+- 合成の社内文書での方法の差を、自社の実際の文書での性能差として読むこと。文書の量・書き方・汚れの配分は自社と違います
+- 「まるごと渡せない規模」での方法の比較 (文書は約 9 万字。[#3](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/3))
+- モデルの学習データにすること (評価に使えなくなります。混入の確認用の文字列を末尾に置いています)
+
+**偏り**
+
+- 作る側・解く側・判定する側が 2 系統に寄っています。文書の原稿は Claude (見本 10 本は Claude Opus 5.5、残り 64 本は Claude Sonnet 5)、質問は Kimi (kimi-k3.1-pro-highspeed)、質問の誤りの判定は Claude Opus 5.5、回答は Claude Haiku 4.5 です。Claude の系統で測った数字が有利・不利に出ている可能性があります ([#1](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/1))
+- 汚れの配分は公開されている規程 34 本と導入記事 29 本の調査に合わせましたが、公開される文書に偏った調査です。社内にしかない文書の汚れ方は分かっていません
+- 会社は日本の IT 企業 1 社 (従業員 312 名、受託開発と自社 SaaS) だけです。業種・規模・文書の文化が違う会社の文書は入っていません
+- 「全部挙げる」質問は 15 問と少なく、易しい側に寄っています ([#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4))
+
+## 回答の条件 (測定 1・測定 2)
+
+別のモデルや別の指示で測った数字を上の表と並べるときは、この条件との違いを書いてください。
+
+| 項目 | 値 |
+|---|---|
+| 回答のモデル | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`)。`bench/run.py` は `claude -p --model haiku` の別名で呼んでおり、2026-12-02 に別名がこの ID を指すことを確かめた。別名の指す先が変わると、同じコマンドで別のモデルを測ることになる |
+| 呼び方 | `claude -p --model haiku --output-format json --system-prompt <指示> --tools "" --setting-sources ""` (道具なし、設定ファイルを読まない) |
+| 指示 | `bench/run.py` の `SYSTEM` (検索なしは `SYSTEM_NONE`)。資料だけを根拠に答える、分からなければ「資料に記載がありません」、基準日より後の文書は出ていないものとして扱う |
+| 質問と一緒に渡すもの | 質問者の所属・役職・勤務地、基準日、取ってきたチャンク (まるごと渡す方法は全文書) |
+| チャンク | 文書ごとに 400 字ずつ、80 字重ね |
+| 検索 | BM25 (fugashi)・ベクトル (cl-nagoya/ruri-v3-310m)・hybrid (両方の上位 20 件を RRF、BAAI/bge-reranker-v2-m3 で並べ替え)。どれも上位 5 件を渡す |
+| 回数と正解の数え方 | 各 2 回。表は「2 回とも正解」を正解として数えた値 |
+| 実行日 | 2026-12-01 |
+
+## qrels の作り方
+
+Hugging Face の `qrels` (BEIR 形式) は、`qa/test.jsonl` の `evidence` に書いた文書 ID を、質問ごとに関連の度合い 1 として並べたものです (`bench/build_hf.py`)。作り方からくる注意が 2 つあります ([#2](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/2))。
+
+- 質問を作るときに根拠にした文書だけが正解です。同じ値を書いた別の文書 (例: 議事録の決定と、それを取り込んだ規程の別表) を取ってきた方法は、正しく答えても再現率が低く出ます
+- 汚れあり版の根拠です。汚れなし版で根拠の文字列が無くなる質問が 83 問あります。汚れなし版の検索を採点するときは、`queries` の `evidence_clean_available` が false の質問を外すか、`evidence_clean` を使ってください (GitHub の `bench/score.py` は外しています)
+
+## 引用
+
+```bibtex
+@misc{imoto2026fernlight,
+  author       = {Imoto, Ken},
+  title        = {Fernlight-RAG-Bench-ja: 架空企業の社内文書で RAG の弱点を診断する日本語データセット},
+  year         = {2026},
+  version      = {0.1.0},
+  howpublished = {\url{https://github.com/kenimo49/Fernlight-RAG-Bench-ja}},
+  note         = {Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja}
+}
+```
+
+使った版の番号を書いてください。版ごとの違いは [CHANGELOG.md](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/blob/main/CHANGELOG.md) にあります。
 
 ## ロードマップ
 
 | 版 | 中身 |
 |---|---|
 | v0.1 (いま) | 文書 74 本 × 汚れなし・汚れあり・1 種類ずつ、質問 367 問、測定 2 回分 |
-| v1.0 | 人が読んで直した質問、汚れごとの質問の追加、データカード、Hugging Face での配布 |
+| v0.2 | わかっている問題 (issue #1〜#4) を直す: 別系統のモデルでの質問の検証、qrels の取りこぼし、規模の段 (約 9 万字・20 万字・40 万字)、「全部挙げる」質問の追加 |
+| v1.0 | 人が読んで直した質問、汚れごとの質問の追加 |
 | v1.x 読み込みの段 | 同じ文書のスキャン版・画像の表・透かし・フォントの揺れ。読み取りツールを比べる |
-| v1.x 規模の段 | 紛らわしい文書を足して、まるごとでは入らない規模にする |
 
 ## ライセンス
 

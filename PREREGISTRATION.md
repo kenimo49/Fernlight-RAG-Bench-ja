@@ -80,3 +80,27 @@ bm25 / vector / hybrid を各版 1 回。比べる相手は測定 1 の汚れな
 
 - 汚れなし版から一番下がるのは、vector では ver と alias、bm25・hybrid では rename
 - 5 つの差を足すと、汚れあり版の差より大きい (汚れが重なると打ち消し合う部分がある) か、ほぼ同じ
+
+---
+
+# 追記 (2026-12-02、公開時): 照合のための情報
+
+上の 2 つの事前登録の本文は書いた時点のまま残し、照合に要る情報をここに足します。
+
+## 「原稿の版は commit c99b0ba」について
+
+公開前に履歴を書き直したため、commit c99b0ba はこの repo に残っていません。同じ原稿の版は **d7140ee** (`d7140ee3c80e4fef87d08cbebd1a8a4b6fa144df`) です。
+
+`build/src`・`build/src_clean`・`corpus/dirty`・`corpus/clean` は、d7140ee から v0.1.0 まで変わっていません (`git diff d7140ee v0.1.0 -- build/src build/src_clean corpus/dirty corpus/clean` が空)。
+
+## 質問の sha256 が 2 つある理由
+
+| 時点 | commit | `qa/test.jsonl` の sha256 |
+|---|---|---|
+| 事前登録 1 | 37691f9 | `10c14eb2372b322ffcb2bd4213d43134d9f785506533b790d9085a12a8d1ef26` |
+| 測定 1 の結果 (results/measure1.md) | bb5dade | 同上 |
+| 事前登録 2・測定 1 の測り直し (results/measure1-v2.md)・測定 2・v0.1.0 | bacc537 | `79e507f07ee4a88251a5376a57276d4970b5790b8bfd1e8949d4b4972afc817f` |
+
+変わったのは事前登録 2 の「変更」に書いた内容です (汚れなし版での 35 問の判定によるキーと断り方の語の追加、Q1244 の質問文、汚れなし版の根拠)。問数は 367 問のままです。事前登録 2 には変更の内容を書きましたが、変更後の sha256 を書き漏らしていました。
+
+同じ commit (bacc537) で `bench/score.py` の断りの言い方に語を足し、質問ごとの断り方 (`abstain_alts`) を読めるようにしました。直す前と後の結果は results/measure1.md と results/measure1-v2.md の両方に残しています。
