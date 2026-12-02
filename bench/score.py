@@ -1,6 +1,6 @@
 """採点: 検索 (根拠の文字列が取ったチャンクに含まれるか) と回答 (キーの文字列が回答に含まれるか)。
 
-使い方: python3 bench/score.py results/pilot1/dirty [--qa qa/dev.jsonl]
+使い方: python3 bench/score.py results/pilot1/dirty [--qa qa/dev.jsonl] [--no-alt]
 規則で決めているので、言い換えた正解を落とすことがある。落としたものは --show で目で確かめる。
 """
 import argparse
@@ -54,18 +54,19 @@ def variant_text(variant):
 
 
 def load_alts(path=ROOT / "qa" / "test-alt-evidence.jsonl"):
-    """根拠の代わりになる別の箇所 (issue #2)。{qa_id: {元の根拠の quote: [代わりの quote, ...]}}"""
+    """根拠の代わりになる別の箇所 (issue #2)。{qa_id: {元の根拠の quote: [(代わりの quote, 確かめた版), ...]}}"""
     alts = defaultdict(lambda: defaultdict(list))
     if path.exists():
         for l in path.open(encoding="utf-8"):
             r = json.loads(l)
             for a in r["alts"]:
-                alts[r["qa_id"]][a["ev_quote"]].append(a["quote"])
+                alts[r["qa_id"]][a["ev_quote"]].append((a["quote"], a["variants"]))
     return alts
 
 
 def score_retrieval(qa, retrieved, variant="dirty", alts=None):
-    """根拠ごとに、元の quote か代わりの quote (alts) のどれかが取ったチャンクにあれば取れたとする"""
+    """根拠ごとに、元の quote か代わりの quote (alts) のどれかが取ったチャンクにあれば取れたとする。
+    汚れあり版・汚れなし版では、その版で確かめた代わりだけを使う"""
     ev_by = qa.get("evidence_by_variant", {})
     if variant in ev_by:
         evidence = ev_by[variant]
@@ -83,7 +84,9 @@ def score_retrieval(qa, retrieved, variant="dirty", alts=None):
         return None
     texts = [norm(r["text"]) for r in retrieved]
     alt = (alts or {}).get(qa["qa_id"], {})
-    found = [any(norm(q) in t for q in [e["quote"], *alt.get(e["quote"], [])] for t in texts) for e in evidence]
+    ok = lambda vs: variant in vs or variant not in ("dirty", "clean")  # noqa: E731
+    found = [any(norm(q) in t for q in [e["quote"], *(a for a, vs in alt.get(e["quote"], []) if ok(vs))] for t in texts)
+             for e in evidence]
     return {"recall": sum(found) / len(found), "all": all(found)}
 
 
