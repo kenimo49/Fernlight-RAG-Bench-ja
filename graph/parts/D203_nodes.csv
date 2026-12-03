@@ -1,0 +1,5 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D203,Document,受託開発 見積基準,,,
+N_D203_S4,Article,受託開発見積基準 4節,,,
+N_D203_T1,Table,受託開発見積基準 別表,,,
+N_TOPIC_ESTIMATE,Topic,受託開発の見積り,,,

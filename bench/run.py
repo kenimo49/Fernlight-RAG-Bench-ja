@@ -5,8 +5,10 @@
 """
 import argparse
 import json
+import os
 import re
 import subprocess
+import tempfile
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -119,20 +121,35 @@ def prompt_for(qa, context):
     return head + f"\n# 社内資料\n{context}\n\n# 質問\n{qa['question']}"
 
 
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# アドレスの一部 (ドメインだけなど) が出ることもある。伏せる語は repo に書かず、環境変数で渡す (カンマ区切り)
+EXTRA = [w for w in os.environ.get("SCRUB_EXTRA", "").split(",") if w]
+
+
+def scrub(text):
+    """claude -p は system を差し替えても、アカウントのメールアドレスと作業ディレクトリをモデルに渡す。
+    答えに出ることがある (検索なしの方法で「…のメールアドレスから問い合わせて」など) ので、公開する前に伏せる"""
+    text = EMAIL.sub("[メールアドレス]", text).replace(str(Path.home()), "~")
+    for w in EXTRA:
+        text = text.replace(w, "[メールアドレス]")
+    return text
+
+
 def ask(model, system, prompt):
     t0 = time.time()
     # 長い system (まるごと渡す方法の全文) は引数に載らないのでファイルで渡す。同じ前置きはキャッシュされる
     sp = ["--system-prompt-file", system[5:]] if system.startswith("file:") else ["--system-prompt", system]
     r = subprocess.run(["claude", "-p", "--model", model, "--output-format", "json",
                         *sp, "--tools", "", "--setting-sources", ""],
-                       input=prompt, capture_output=True, text=True, timeout=300)
+                       input=prompt, capture_output=True, text=True, timeout=300,
+                       cwd=tempfile.gettempdir())  # リポジトリの場所をモデルに見せない
     wall = time.time() - t0
     try:
         d = json.loads(r.stdout)
     except json.JSONDecodeError:
         return {"answer": "", "error": (r.stdout + r.stderr)[-500:], "wall_s": wall}
     u = d.get("usage", {})
-    return {"answer": d.get("result", ""), "is_error": d.get("is_error"), "wall_s": round(wall, 2),
+    return {"answer": scrub(d.get("result", "")), "is_error": d.get("is_error"), "wall_s": round(wall, 2),
             "in_tokens": u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0),
             "out_tokens": u.get("output_tokens", 0), "usd_equiv": d.get("total_cost_usd")}
 

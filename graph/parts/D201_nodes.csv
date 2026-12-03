@@ -1,0 +1,5 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D201,Document,内部監査規程,,,
+N_D201_A4,Article,内部監査規程 第4条,,,
+N_D201_T1,Table,内部監査規程 別表,,,
+N_TOPIC_AUDIT,Topic,内部監査,,,

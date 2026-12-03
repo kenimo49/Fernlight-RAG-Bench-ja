@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F19401,情報セキュリティ規程の適用対象(平成31年改正時点),役員及び従業員,,2016-04-01,2024-03-31,D194第2条(旧版)。現行はD09第2条で派遣労働者・業務委託先の要員も含む,N_D194

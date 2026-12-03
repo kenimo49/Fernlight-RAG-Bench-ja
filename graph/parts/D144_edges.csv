@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D144,OWNED_BY,N_DEPT_IT,D144,2025-01-14,,1
+N_D144,REFERS_TO,N_D34,D144,,,0

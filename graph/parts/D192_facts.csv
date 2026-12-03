@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F19200,外部の福利厚生サービス(優待クラブ)への加入(2023年・不採用),否決,,2023-06-05,,D192決裁結果。正解にしない,N_D192

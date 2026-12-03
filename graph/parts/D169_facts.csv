@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F16900,ノキシタリリース手順(第3版)の施行状況(2025年4月時点),混乱なく施行完了,,2025-04-01,,D169議題2。曜日・時間帯の値はD30が根拠(本文には書かない),N_D169;N_D30;N_DEPT_PROD

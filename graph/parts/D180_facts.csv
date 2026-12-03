@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F18000,中期計画進捗確認の頻度(2025年9月決定),月次,,2025-09-08,,D180議題1(決定)。当初案(四半期ごと)から変更,N_D180;N_DEPT_CP

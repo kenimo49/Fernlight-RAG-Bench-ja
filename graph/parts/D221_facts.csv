@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22100,ノキシタの締め日の初期設定,当月末日締め,,2025-06-01,,D151 2節が定める初期設定。D221の古い案内(20日締め)は正しいとしない,N_D221;N_D151

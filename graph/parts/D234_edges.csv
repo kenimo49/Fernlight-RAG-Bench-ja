@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D234,OWNED_BY,N_DEPT_QA,D234,,,1
+N_D234,MENTIONS,N_DEPT_DEV2,D234,,,1
+N_D234,REFERS_TO,N_D25,D234,,,0

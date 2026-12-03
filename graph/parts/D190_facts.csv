@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F19000,大阪支社移転検討の結果(2025年1月),見送り・現ビル契約更新で交渉,,2025-01-16,,D190審議の結果(D168議題3と同じ会議),N_D190;N_DEPT_OSAKA

@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F13100,年末年始の休業期間(第21期・2023年度),2023-12-29〜2024-01-03(延長調整なし),,2023-12-29,2024-01-03,D131。D01第19条(3)の期間のとおり,N_D131;N_DEPT_HRGA;N_D01_A19

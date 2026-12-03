@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F24000,情報セキュリティ研修資料(D240)のヘッダー表記(旧部署名のまま),情報システム部(旧部署名),,2024-04-01,,D240ヘッダー(2024年6月作成、改称後も旧名のまま)。現行はIT推進部,N_D240;N_DEPT_IT_OLD

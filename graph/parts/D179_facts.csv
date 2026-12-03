@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F17900,v4.0の追加要望の扱い(2024年12月決定),結合テストの範囲に影響しないものだけ取り込み残りはv4.1以降,,2024-12-16,,D179議題1(決定)。当初案(すべて取り込む)は採らない。リリース時期は書かない,N_D179;N_DEPT_PROD

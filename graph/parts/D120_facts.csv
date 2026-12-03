@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F12000,あおば野町 文書管理システム案件の進捗(2024年7月第2週),要件定義フェーズ(週1回程度の現地訪問),,2024-07-08,2024-07-08,D120議題1,N_D120;N_TOPIC_AOBANO;N_DEPT_DEV1
+F12001,あおば野町様への訪問所要時間,片道1時間半程度(前泊の条件に該当するケースはほとんどない),,2024-07-08,,D120議題2,N_D120;N_TOPIC_AOBANO

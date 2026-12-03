@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F10900,ノキシタv3.6保守リリース日,2025-06-12,,2025-06-12,,D109議題1,N_D109;N_DEPT_PROD
+F10901,主要機能の監視指標の確認間隔(決定),1,分,2025-06-16,,D109議題2(決定)。当初案(全指標1分)は正解にしない。それ以外は5分のまま,N_D109;N_DEPT_PROD;N_DEPT_QA

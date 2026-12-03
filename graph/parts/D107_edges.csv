@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D107,OWNED_BY,N_DEPT_DEV2,D107,,,1
+N_D107,MENTIONS,N_SYS_WF,D107,,,1
+N_D107,REFERS_TO,N_D33,D107,,,0

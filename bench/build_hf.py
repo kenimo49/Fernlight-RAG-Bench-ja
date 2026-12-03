@@ -2,12 +2,14 @@
 
 構成 (README.md の YAML の configs で読み分ける):
 - corpus   : 版ごとに split (clean / dirty / alias / ver / table / rename / dup)。bench/extract.py で取り出したテキスト
+             規模の段 M・L は split <版>_m / <版>_l (S の 74 本を含む全文書)
 - queries  : split test (367 問) と dev (24 問)
 - qrels    : BEIR 形式 (query-id, corpus-id, score)。corpus-id は文書 ID (根拠のある文書が 1)。
              split dirty / clean は版ごとの根拠に、同じ事実を書いた別の文書 (qa/test-alt-evidence.jsonl) を足したもの。
              その版に根拠の無い質問は行を持たない。split test は v0.1.0 と同じ (根拠を作った文書だけ、版を分けない)
 - facts / nodes / edges : 事実の表と関係表 (採点と作問の専用)
 - files/<版>/ : 配る原本 (Word・Excel・PDF・HTML)。datasets では読まず、そのまま置く
+- files/<版>_add/ : 規模の段で足す文書 (D101〜D250) の原本。M = files/<版>/ + D101〜D160、L = files/<版>/ + 全部
 
 使い方: python3 bench/build_hf.py  (先に bench/extract.py を全部の版で実行しておく)
 """
@@ -23,6 +25,7 @@ import pyarrow.parquet as pq
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "hf_build"
 VARIANTS = ["clean", "dirty", "alias", "ver", "table", "rename", "dup"]
+TIERS = ["m", "l"]
 PERSONAS = {
     "P1": "開発第2部の一般社員 (職位区分4級)。大阪支社勤務。入社2年目",
     "P2": "人事総務部の課長 (職位区分3級)。本社勤務",
@@ -81,6 +84,19 @@ def main():
             rows.append({"_id": d["doc_id"], "file": d["file"], "title": d["file"].split("_", 1)[1].rsplit(".", 1)[0], "text": d["text"]})
         write(rows, OUT / "corpus" / f"{v}.parquet")
         shutil.copytree(ROOT / "corpus" / v / "files", OUT / "files" / v)
+    # 規模の段 M・L。テキストは段ごとに全文書、原本は足した文書だけ (L が M を含む) を置き、S と重ねない
+    for v in VARIANTS:
+        for t in TIERS:
+            rows = []
+            for l in (ROOT / "work" / f"{v}_{t}" / "extracted.jsonl").open(encoding="utf-8"):
+                d = json.loads(l)
+                rows.append({"_id": d["doc_id"], "file": d["file"], "title": d["file"].split("_", 1)[1].rsplit(".", 1)[0], "text": d["text"]})
+            write(rows, OUT / "corpus" / f"{v}_{t}.parquet")
+        add = OUT / "files" / f"{v}_add"
+        add.mkdir(parents=True)
+        for f in (ROOT / "corpus" / f"{v}_l" / "files").iterdir():
+            if int(f.name.split("_", 1)[0][1:]) > 100:
+                shutil.copy(f, add / f.name)
     # queries
     for split, p in (("test", "qa/test.jsonl"), ("dev", "qa/dev.jsonl")):
         rows, schema = queries(ROOT / p)

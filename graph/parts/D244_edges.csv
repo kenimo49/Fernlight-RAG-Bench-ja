@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D244,OWNED_BY,N_DEPT_PROD,D244,,,1
+N_D29,SUPERSEDES,N_D244,D244,2025-06-01,,1
+N_D244,REFERS_TO,N_D244_T1,D244,,,1

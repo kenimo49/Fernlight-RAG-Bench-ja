@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22300,生成AIが作成した文章の部署による社外向け発信の確認,発信する前に経営企画室の確認を得る,,2022-09-01,,D202「会社の公式な発信」と同じ値。D223の古い案内(部署の判断でそのまま使用)は正しいとしない,N_D223;N_D202

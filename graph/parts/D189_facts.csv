@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F18900,小規模案件特例の基準額拡大提案(2024年),不採用。基準額はD28のまま変更しない,,2024-11-21,,D189審議の結果,N_D189;N_DEPT_QA;N_D28

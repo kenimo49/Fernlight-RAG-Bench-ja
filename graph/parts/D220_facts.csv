@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22000,下請法が適用される取引の相談窓口,法務・コンプライアンス室,,2024-08-01,,D220「下請法に違反しているかもしれないと感じたら」,N_D220;N_DEPT_LEGAL
+F22001,下請法の発注時の書面交付,3条書面を発注後直ちに交付,,2024-08-01,,D220「発注の手続き」,N_D220;N_TOPIC_SUBCONTRACT

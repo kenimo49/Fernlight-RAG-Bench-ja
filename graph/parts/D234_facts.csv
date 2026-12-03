@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F23400,2024年6月20日障害の重大度,S2,,2024-06-20,2024-06-20,D234 1節,N_D234
+F23401,2024年6月20日障害の対象,受託開発システム(卸売業B社受発注管理システム),,2024-06-20,2024-06-20,D234 1節,N_D234;N_DEPT_DEV2

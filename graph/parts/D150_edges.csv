@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D150,OWNED_BY,N_DEPT_IT,D150,,,1
+N_D150,USES_SYSTEM,N_SYS_WF,D150,,,1
+N_D150,REFERS_TO,N_D04,D150,,,1
+N_D150,REFERS_TO,N_D129,D150,,,1

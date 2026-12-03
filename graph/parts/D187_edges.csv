@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D187,OWNED_BY,N_DEPT_HRGA,D187,,,1
+N_D187,REFERS_TO,N_D187_T1,D187,,,1
+N_D187,REFERS_TO,N_DEPT_CP,D187,,,1

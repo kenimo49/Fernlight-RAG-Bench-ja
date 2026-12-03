@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D222,OWNED_BY,N_DEPT_HR_OLD,D222,2023-04-01,,1
+N_D222,REFERS_TO,N_D42,D222,,,1
+N_D222,REFERS_TO,N_D156,D222,,,1

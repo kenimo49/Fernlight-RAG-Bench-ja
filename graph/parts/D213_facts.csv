@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F21300,2025年の軽装期間(クールビズ),2025-06-01から2025-09-30まで,,2025-06-01,2025-09-30,D213「対象期間」,N_D213;N_TOPIC_COOLBIZ

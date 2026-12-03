@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F19100,リモートアクセス認証方式の見直し案(2023年・情報システム部内検討・未決定),ハードウェアトークン/SMS/認証アプリの3案を比較,,2023-08-10,,D191。採否・実施時期は本書では決めない。正解にしない,N_D191

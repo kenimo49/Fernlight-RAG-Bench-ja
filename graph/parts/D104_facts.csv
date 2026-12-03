@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F10400,みなと台市案件 要件定義書レビュー申請の方針(6月第4週時点),確認事項がそろってから一括申請(来月上旬目安),,2025-06-23,,D104議題1(決定)。当初案(先行申請)は正解にしない,N_D104;N_DEPT_DEV1

@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F24900,提案書付録(D249)サンプル規程の休暇申請期限,3日前まで,,2025-09-01,,D249第5条。弊社自身(D13)は前日までで異なる,N_D249

@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F10700,製造業A社案件 バーコード対象拡大要望の扱い(7月第2週時点),当初の仕様書の範囲内と判断し追加見積もりは出さない,,2025-07-07,,D107議題1(決定)。当初案(別途見積もり)は正解にしない,N_D107;N_DEPT_DEV2

@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D205,OWNED_BY,N_DEPT_HRGA,D205,,,1
+N_D63,SUPERSEDES,N_D205,D63,2025-08-20,,0

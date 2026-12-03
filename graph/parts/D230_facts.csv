@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F23000,社会保険の資格喪失届の提出方法,電子申請(e-Gov),,2025-01-01,,D229の資格取得届と同じ方法。D230の旧案内(紙・郵送)は正しいとしない,N_D230;N_D229

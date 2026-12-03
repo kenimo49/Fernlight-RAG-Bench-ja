@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D208,OWNED_BY,N_DEPT_FUKUOKA,D208,,,1
+N_D208,APPLIES_TO,N_DEPT_CS,D208,2024-09-17,,1

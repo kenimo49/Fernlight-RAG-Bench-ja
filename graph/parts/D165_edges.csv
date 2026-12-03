@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D165,OWNED_BY,N_DEPT_CP,D165,,,1
+N_D165,REFERS_TO,N_D164,D165,,,0

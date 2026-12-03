@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F15100,ノキシタの勤怠の締め日(初期設定),当月末日締め(お客様ごとに変更可),,,,D151(お客様向けの初期設定例。ファーンライト自身の制度ではない),N_D151

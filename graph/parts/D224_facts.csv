@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22400,経費精算マニュアル第2版の公開状況,未公開(下書き),,2025-01-01,,D224自身。公開時期は未定,N_D224

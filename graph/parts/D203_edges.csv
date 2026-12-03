@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D203,OWNED_BY,N_DEPT_SALES,D203,,,1
+N_D203,REFERS_TO,N_D28,D203,,,1
+N_D203_S4,REFERS_TO,N_D203_T1,D203,,,1

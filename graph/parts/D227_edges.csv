@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D227,OWNED_BY,N_DEPT_IT,D227,,,1
+N_D227,USES_SYSTEM,N_SYS_WEBCONF,D227,,,1
+N_D227,REFERS_TO,N_D22,D227,,,1
+N_D227,MENTIONS,N_SYS_HD,D227,,,1

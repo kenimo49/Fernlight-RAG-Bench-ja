@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F11000,契約更新の事前案内の送付時期(決定),利用人数変更履歴ありは更新月の前々月・それ以外は前月月初,,2025-06-17,,D110議題2(決定)。当初案(一律前月月初)は正解にしない,N_D110;N_DEPT_CS

@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22600,eサインの本人確認方法,メールアドレスへのワンタイムコードの入力,,2025-01-01,,D226 6節,N_D226

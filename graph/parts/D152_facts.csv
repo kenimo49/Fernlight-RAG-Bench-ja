@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F15200,ノキシタ監視当番の交代周期,週替わり(プロダクト部内ローテーション),,2025-08-01,,D152 1節,N_D152
+F15201,当番表の確定時期,前週の金曜日まで,,2025-08-01,,D152 1節,N_D152

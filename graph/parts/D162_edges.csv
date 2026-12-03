@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D162,OWNED_BY,N_DEPT_CP,D162,,,1
+N_D162,REFERS_TO,N_D161,D162,,,0
+N_D162,MENTIONS,N_SYS_EX,D162,,,1
+N_D162,APPLIES_TO,N_DEPT_FUKUOKA,D162,,,1

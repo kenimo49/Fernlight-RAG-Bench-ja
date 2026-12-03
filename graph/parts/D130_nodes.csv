@@ -1,0 +1,4 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D130,Document,受託開発 ソースコード管理細則,,,
+N_D130_T1,Table,受託開発 ソースコード管理細則 ブランチ別表,,,
+N_SYS_SCM,System,ソースコード管理システム,リポジトリ,,

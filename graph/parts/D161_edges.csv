@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D161,OWNED_BY,N_DEPT_CP,D161,,,1
+N_D161,MENTIONS,N_DEPT_IT_OLD,D161,,,1
+N_D161,MENTIONS,N_SYS_EX,D161,,,1

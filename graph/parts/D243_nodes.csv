@@ -1,0 +1,3 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D243,Document,ノキシタ帳票出力バッチ設計メモ,,,
+N_SYS_RPB,System,帳票出力バッチ,帳票バッチ;帳票くん,2025-04-15,
