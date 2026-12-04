@@ -24,6 +24,7 @@
 - 「全部挙げる」質問を 34 問足した ([#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4))。`qa/test.jsonl` は 367 問 → 401 問 (Q1401〜Q1448 のうち 34 番号。既存の 367 問は変えていない)。答えが 5 項目以上・S の 3 本以上の文書に散らばり、足した文書 (D101〜D250) があっても変わらない集合を Claude が関係表と文書から選び (`qa/enum-candidates.jsonl`)、質問の文とキーを Kimi が書き (`bench/gen_enum.py`、`qa/gen_enum/`)、GPT が 3 回点検した (`results/judge_gpt_enum*/`)。点検を受けた直しは `qa/enum-edits.json`、落とした 14 組は `qa/rejected-enum.jsonl`。S・M・L で測った結果は [results/enum.md](results/enum.md) (`bench/analyze_enum.py`)
   - 採点に、キーの再現率 (`key_recall`) と、挙げてはいけない値を挙げたか (`extra`) を足した。正答の規則は変えていない。`design/scoring.md` の enumerate の行を、適合率・再現率・F1 からこの 2 つに置き換えた
   - `bench/analyze.py`・`bench/analyze_ablation.py` は、回答のある問だけで数えるようにした (既存の測定の数字は変わらない)
+- 「全部挙げる」34 問の種類を 7 つから 4 つにまとめた ([#10](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/10))。どれも 5 問以上 (承認・条件 13、システム・手続き 8、期限・金額・改正・例外 7、部署・拠点 6) になる。`qa/test.jsonl`・`qa/test-enum.jsonl` の `enum.category` をまとめた種類にし、元の 7 種類は `enum.category_fine` に残した (`qa/enum-candidates.jsonl` は作ったときの記録なので変えていない)。質問・正解・根拠は変えていないが、`qa/test.jsonl` の sha256 は変わる。測り直しはせず、[results/enum.md](results/enum.md) の種類ごとの表を同じ回答から集計し直し、汚れなし版の表も足した (`bench/analyze_enum.py`)
 
 ## v0.1.0 (2026-12-02)
 

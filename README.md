@@ -168,7 +168,7 @@ python3 bench/extract.py dirty_l
 - 作る側・解く側・判定する側が 2 系統に寄っています。文書の原稿は Claude (見本 10 本は Claude Opus 5.5、残り 64 本は Claude Sonnet 5)、質問は Kimi (kimi-k3.1-pro-highspeed)、質問の誤りの判定は Claude Opus 5.5、回答は Claude Haiku 4.5 です。Claude の系統で測った数字が有利・不利に出ている可能性があります ([#1](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/1))
 - 汚れの配分は公開されている規程 34 本と導入記事 29 本の調査に合わせましたが、公開される文書に偏った調査です。社内にしかない文書の汚れ方は分かっていません
 - 会社は日本の IT 企業 1 社 (従業員 312 名、受託開発と自社 SaaS) だけです。業種・規模・文書の文化が違う会社の文書は入っていません
-- 「全部挙げる」質問は、v0.1.0 の 15 問が易しい側に寄っていたので 34 問を足しました。足した問も、種類ごとの数は 1〜13 問と少なく、方向を見る程度です ([#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4)、[results/enum.md](results/enum.md))
+- 「全部挙げる」質問は、v0.1.0 の 15 問が易しい側に寄っていたので 34 問を足しました。足した問は 4 種類に分けていますが、種類ごとの数は 6〜13 問と少なく、方向を見る程度です ([#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4)、[#10](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/10)、[results/enum.md](results/enum.md))
 
 ## 回答の条件 (測定 1・測定 2)
 
