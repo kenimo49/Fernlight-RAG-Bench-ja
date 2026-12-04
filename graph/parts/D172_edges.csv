@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D172,OWNED_BY,N_DEPT_PROD,D172,,,1
+N_D172,REFERS_TO,N_D109,D172,,,1
+N_D172,MENTIONS,N_SYS_KT,D172,,,1

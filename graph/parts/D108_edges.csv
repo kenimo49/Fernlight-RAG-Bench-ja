@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D108,OWNED_BY,N_DEPT_DEV2,D108,,,1
+N_D108,REFERS_TO,N_D107,D108,,,0

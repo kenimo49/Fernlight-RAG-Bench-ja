@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D116,OWNED_BY,N_DEPT_IT,D116,,,1
+N_D116,REFERS_TO,N_D24,D116,,,0
+N_D116,REFERS_TO,N_D59,D116,,,0
+N_D116,MENTIONS,N_SYS_HD,D116,,,1

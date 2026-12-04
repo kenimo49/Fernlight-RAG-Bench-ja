@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F14300,秋のウォーキングイベント期間(2025年),2025-10-20〜2025-11-14,,2025-10-20,2025-11-14,D143「期間」,N_D143

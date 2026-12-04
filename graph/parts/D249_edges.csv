@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D249,OWNED_BY,N_DEPT_SALES,D249,,,1
+N_D249,REFERS_TO,N_D249_T1,D249,,,1
+N_D249,USES_SYSTEM,N_SYS_KT,D249,,,1

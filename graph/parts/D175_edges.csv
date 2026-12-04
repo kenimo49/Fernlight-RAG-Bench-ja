@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D175,OWNED_BY,N_DEPT_SALES,D175,,,1
+N_D175,MENTIONS,N_TOPIC_AOBANO,D175,,,1
+N_D175,MENTIONS,N_TOPIC_SAKURAGAWA,D175,,,1

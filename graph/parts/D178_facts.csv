@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F17800,年末年始休業お知らせの掲載予定(2024年10月決定),例年どおり11月中旬(取引先向けひな形は11月上旬に先行配付),,2024-10-21,,D178議題2(決定)。当初案(11月上旬への前倒し)は採らない。実際の掲載はD37,N_D178;N_DEPT_HRGA

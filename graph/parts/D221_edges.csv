@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D221,OWNED_BY,N_DEPT_CS,D221,,,1
+N_D221,MENTIONS,N_SYS_PORTAL,D221,,,1
+N_D221,REFERS_TO,N_D25,D221,,,1
+N_D221,REFERS_TO,N_D151,D221,,,0

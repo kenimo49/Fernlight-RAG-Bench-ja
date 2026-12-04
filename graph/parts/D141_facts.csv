@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F14100,VPNメンテナンス日時(2025年2月),2025-02-22 09:00〜15:00,,2025-02-22,2025-02-22,D141「メンテナンス日時」,N_D141

@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22700,Web会議システムの契約ライセンス数,150,ライセンス,,,社内システム 構成一覧(D245)と同じ値。D227の旧案内(100)は正しいとしない,N_D227;N_D245

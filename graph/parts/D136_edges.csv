@@ -1,0 +1,5 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D136,OWNED_BY,N_DEPT_ACC,D136,,,1
+N_D136,USES_SYSTEM,N_SYS_EX,D136,2022-04-01,,1
+N_D136,REFERS_TO,N_D18,D136,,,1
+N_D136,REFERS_TO,N_D02,D136,,,1

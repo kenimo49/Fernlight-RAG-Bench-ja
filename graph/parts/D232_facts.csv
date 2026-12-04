@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F23200,VPN接続手順第1版の接続先(2018年当時),remote.fl.example,,2018-04-01,2021-09-30,D232(廃止)。現在の接続先はD24(vpn2.fl.example),N_D232;N_D232_S2

@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D119,OWNED_BY,N_DEPT_OSAKA,D119,,,1
+N_D119,REFERS_TO,N_D38,D119,,,0
+N_D119,REFERS_TO,N_D02,D119,,,1

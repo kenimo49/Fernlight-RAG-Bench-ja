@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D156,OWNED_BY,N_DEPT_HRGA,D156,,,1
+N_D156,REFERS_TO,N_D42,D156,,,1

@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F13900,マイナンバー提出期限(2024年),2024-11-15,,2024-10-21,2024-11-15,D139「提出方法・期限」,N_D139

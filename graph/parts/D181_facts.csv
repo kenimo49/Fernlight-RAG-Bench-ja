@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F18100,障害発生時連絡文のひな形作成(2024年11月決定),重大度S1・S2を想定したひな形を12月中に作成,,2024-12-01,,D181議題1(決定)。当初案(当番制)は採用せず,N_D181;N_DEPT_CS

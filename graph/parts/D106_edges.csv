@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D106,OWNED_BY,N_DEPT_DEV1,D106,,,1
+N_D106,MENTIONS,N_TOPIC_HAMANASU,D106,,,1
+N_D106,REFERS_TO,N_D73,D106,,,0

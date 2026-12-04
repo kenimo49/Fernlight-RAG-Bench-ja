@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F10500,みなと台市案件 休暇マスタ確認作業の方針(9月第1週時点),みなと台市側の都合に合わせ今週中の完了にはこだわらない,,2025-09-01,,D105議題1(決定)。当初案(今週中に片付ける)は正解にしない,N_D105;N_DEPT_DEV1

@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F12100,開発第2部の民間向け大口案件の進捗(2025年10月第1週),詳細設計の工程,,2025-10-06,2025-10-06,D121議題1,N_D121;N_DEPT_DEV2
+F12101,下期増員の開発第2部への配属人数(2025年10月時点),未確定(人事総務部の調整を経て決まる),,2025-10-06,,D121議題2。正解にしない(near_topic),N_D121;N_DEPT_DEV2

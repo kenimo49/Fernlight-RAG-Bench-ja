@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D191,OWNED_BY,N_DEPT_IT_OLD,D191,2023-08-10,,1
+N_D191,REFERS_TO,N_D23,D191,,,0

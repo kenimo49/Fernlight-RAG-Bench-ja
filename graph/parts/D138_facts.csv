@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F13800,社員証カードリーダー更新日(2023年),2023-11-06,,2023-11-06,,D138冒頭,N_D138;N_D21

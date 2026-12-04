@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F10600,はまなす市 休暇申請画面改修の進め方(10月第2週時点),集計バッチの影響調査を先に行う,,2025-10-13,,D106議題1(決定)。当初案(画面改修のみ先行)は正解にしない,N_D106;N_DEPT_DEV1;N_TOPIC_HAMANASU

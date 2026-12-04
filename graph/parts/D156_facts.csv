@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F15600,ビジネスマナー研修の実施時間,90,分,2025-04-01,,D156冒頭,N_D156

@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22800,本社の複合機の初期設定,白黒印刷,,2024-01-01,,D228 4節,N_D228

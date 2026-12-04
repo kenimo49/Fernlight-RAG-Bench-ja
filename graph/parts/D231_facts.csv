@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F23100,受託開発移行作業の実施日時の決め方,顧客ごとに協議して決定(曜日・時間帯の指定なし),,2024-01-01,,D231 3.2節。ノキシタのリリース曜日(D30)とは別,N_D231

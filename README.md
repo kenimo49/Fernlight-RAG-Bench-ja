@@ -25,6 +25,7 @@ Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja / 
 | `corpus/dirty/files/` | 汚れあり版の文書 74 本。Word・Excel・PDF・社内ポータルのページ (HTML) |
 | `corpus/clean/files/` | 汚れなし版。同じ会社・同じ事実で、汚れだけを直したもの |
 | `corpus/{alias,ver,table,rename,dup}/files/` | 汚れなし版に 1 種類の汚れだけを戻した版 |
+| `build/src_add/` | 規模の段 M・L で足す文書 150 本 (D101〜D250) の原稿。`python3 build/make_corpus.py dirty_m` で `corpus/dirty_m/` を作る ([規模の段](#規模の段-sml)) |
 | `qa/test.jsonl` | 評価の質問 367 問。社員の言葉で書いた質問・基準日・質問者・正解のキー・根拠の文字列・汚れのタグ |
 | `qa/dev.jsonl` | 開発用の 24 問 (見本の 10 本だけで答えられる) |
 | `graph/` | 事実の表 (facts.csv 333 行) と関係表 (nodes.csv 253 / edges.csv 327)。採点と作問の専用で、グラフを使う方法の入力にはしない |
@@ -78,6 +79,23 @@ Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja / 
 - 汚れを 1 種類ずつ入れると差は小さく、はっきりしたのは BM25 の新旧の版 (−4.4) だけでした。汚れは重なって初めてはっきり効きます ([results/measure2.md](results/measure2.md))
 - 同じ設定を 2 回測ると、正答数は約 4 問ぶれます。1〜2 ポイントの差は読まないでください
 
+### 規模の段 (S・M・L)
+
+S は全文書をまるごと渡せる規模なので、文書を足して、まるごとでは入らない規模でも測りました。質問と正解は 3 段とも同じで、足した文書は根拠に入りません。足した文書の作り方は [design/scale-plan.md](design/scale-plan.md)、結果の詳細は [results/scale.md](results/scale.md)。
+
+**汚れあり版の正答率** (Claude Haiku、2 回の平均、2026-12-03)
+
+| 方法 | S (74 本・約 9 万字) | M (134 本・約 20 万字) | L (224 本・約 38 万字) | 1 問あたりの入力 (S → M) |
+|---|---|---|---|---|
+| 全文書をまるごと渡す | 97.3% | 94.0% | 入らない (約 35 万トークン) | 8.5 万 → 18.1 万トークン |
+| BM25 + ベクトル + rerank | 90.7% | 86.1% | 82.4% | 約 2,700 トークン |
+| BM25 | 81.3% | 74.9% | 74.5% | 約 2,700 トークン |
+| ベクトル検索 | 70.2% | 62.4% | 57.9% | 約 2,500 トークン |
+
+- まるごと渡す方法は、入る限りはいちばん強いままでした。L は Haiku の入力の上限 (20 万トークン) を超えて渡せません
+- 検索する方法は、文書が増えるほど落ちます。よく聞かれる話題に別の値を持ち込む文書 (強い NEAR) に当たる質問を除いても、落ち方は大きくは変わりませんでした
+- 汚れなし版でも同じ傾向です。測定 1 の表とは数え方 (2 回とも正解した割合と、2 回の平均) が違います
+
 ## 使い方
 
 ```bash
@@ -85,6 +103,9 @@ pip install python-docx openpyxl beautifulsoup4 rank_bm25 fugashi unidic-lite se
 python3 bench/extract.py dirty                 # Word・Excel・PDF・HTML からテキストを取り出す (基準の取り出し方の1つ)
 python3 bench/run.py dirty myrun --qa qa/test.jsonl --methods bm25,vector,hybrid
 python3 bench/score.py results/myrun/dirty --qa qa/test.jsonl
+
+python3 build/make_corpus.py dirty_l           # 規模の段 M・L の版は <版>_m・<版>_l
+python3 bench/extract.py dirty_l
 ```
 
 `bench/run.py` は回答に Claude Code の `claude -p` を使います。自分の方法を測るときは、予測を `results/<名前>/<版>/<方法>.jsonl` に 1 問 1 行で書けば `bench/score.py` で採点できます。
@@ -104,7 +125,7 @@ python3 bench/score.py results/myrun/dirty --qa qa/test.jsonl
 
 ## 現時点の制約
 
-- 文書は約 9 万字で、全文書をまるごと渡せる規模です。「まるごとでは入らない規模」はまだ測っていません
+- 規模の段 M・L で足した文書は、既存の質問の根拠になりません。足した文書だけで答える質問はありません。1 種類ずつの汚れの版の M・L は作りましたが、測っていません
 - 質問は 1 系統のモデル (Kimi) が作り、人が全問を読んではいません。人が書いた質問はまだありません
 - 汚れの種類ごとの質問は少なく (部署名の改称は 11 問)、種類ごとの効き目は方向を見る程度です
 - スキャンした PDF・画像だけの表・フォントの揺れなど、物理的な読みにくさは入れていません (ロードマップ)
@@ -192,6 +213,8 @@ Hugging Face の `qrels` (BEIR 形式) は、`qa/test.jsonl` の `evidence` に�
 ## English summary
 
 A Japanese dataset for diagnosing where RAG systems fail on messy internal company documents. It contains 74 internal documents (Word, Excel, PDF, intranet HTML) of a fictional company, "Fernlight Inc.", in a **clean** version and a **dirty** version with realistic defects: outdated and current versions side by side, aliases and in-house abbreviations, renamed departments, information only in tables, contradicting FAQs, and near-duplicate documents. The same 367 questions, written in employees' casual language, are scored on both versions, so you can see which method breaks on which defect. Defect types and their frequency follow a survey of 34 publicly available Japanese regulations and 29 published reports on in-house RAG deployments.
+
+The documents also come in three scale tiers with the same questions: S (74 documents, ~90k characters), M (134, ~195k) and L (224, ~381k). Full-context fits up to M and stays the most accurate there; L exceeds Haiku's 200k-token input limit. Retrieval methods lose accuracy as the corpus grows (hybrid on the dirty version: 90.7% → 86.1% → 82.4%).
 
 With Claude Haiku as the answerer, accuracy dropped from clean to dirty by 7.4 points for vector search (p=.001), 4.9 for BM25 (p=.005), 1.6 for BM25+vector+rerank (n.s.), and 2.5 for full-context (p=.06). Retrieval recall did not drop; the losses came from answering with outdated or near-duplicate passages.
 

@@ -66,7 +66,10 @@ def load_alts(path=ROOT / "qa" / "test-alt-evidence.jsonl"):
 
 def score_retrieval(qa, retrieved, variant="dirty", alts=None):
     """根拠ごとに、元の quote か代わりの quote (alts) のどれかが取ったチャンクにあれば取れたとする。
-    汚れあり版・汚れなし版では、その版で確かめた代わりだけを使う"""
+    汚れあり版・汚れなし版では、その版で確かめた代わりだけを使う。
+    規模の段の版 (dirty_m など) は、元の版 (dirty) と同じ根拠で採点する (根拠は S の 74 本の中にあり、足した文書にはない)"""
+    text_variant = variant
+    variant = variant.split("_")[0]
     ev_by = qa.get("evidence_by_variant", {})
     if variant in ev_by:
         evidence = ev_by[variant]
@@ -74,7 +77,7 @@ def score_retrieval(qa, retrieved, variant="dirty", alts=None):
         evidence = qa["evidence"]
     else:
         # 1 種類ずつ入れた版: 汚れなし版の根拠か汚れあり版の根拠のうち、この版の本文に全部あるほうを使う
-        text = variant_text(variant) or {}
+        text = variant_text(text_variant) or {}
         evidence = None
         for cand in (ev_by.get("clean", qa["evidence"]), qa["evidence"]):
             if cand and all(norm(e["quote"]) in text.get(e["doc_id"], "") for e in cand):

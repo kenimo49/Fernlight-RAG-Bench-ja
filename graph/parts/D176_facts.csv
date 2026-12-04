@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F17600,下請法チェックリストの運用,2025年7月から試行し各部で記入・月末に法務・コンプライアンス室へ提出,,2025-07-01,,D176議題1(決定)。保管方法は当初案(各部保管)から変更,N_D176;N_DEPT_LEGAL

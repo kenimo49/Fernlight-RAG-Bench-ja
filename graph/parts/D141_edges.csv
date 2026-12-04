@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D141,OWNED_BY,N_DEPT_IT,D141,2025-02-10,,1
+N_D141,REFERS_TO,N_D24,D141,,,0
+N_D141,REFERS_TO,N_D59,D141,,,0

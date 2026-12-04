@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D204,OWNED_BY,N_DEPT_PROD,D204,,,1
+N_D204,MENTIONS,N_PROD_NOKISHITA,D204,,,1

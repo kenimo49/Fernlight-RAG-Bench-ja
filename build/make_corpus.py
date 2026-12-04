@@ -186,25 +186,46 @@ def to_html(meta, body, out):
     out.write_text(html, encoding="utf-8")
 
 
+TIERS = {"m": range(101, 161), "l": range(101, 251)}  # 規模の段に足す文書の番号 (design/scale-plan.md)
+
+
+def convert(path, out_dir):
+    meta, body = read_src(path)
+    fmt = meta["format"].split()[0]
+    name = f"{meta['doc_id']}_{meta['title']}"
+    name = re.sub(r"[（）()・\s/]", "", name)
+    if fmt == "docx":
+        to_docx(meta, body, out_dir / f"{name}.docx")
+    elif fmt == "pdf":
+        to_pdf(meta, body, out_dir / f"{name}.pdf")
+    elif fmt == "xlsx":
+        to_xlsx(meta, body, out_dir / f"{name}.xlsx")
+    elif fmt == "html":
+        to_html(meta, body, out_dir / f"{name}.html")
+    print(fmt, name)
+
+
 def main():
-    variant = sys.argv[1] if len(sys.argv) > 1 else "dirty"
-    out_dir = ROOT / "corpus" / variant / "files"
+    # 引数は 版 (dirty / clean / alias …) か 版_段 (dirty_m / clean_l …)。版だけなら規模 S (v0.1.0 の 74 本)
+    arg = sys.argv[1] if len(sys.argv) > 1 else "dirty"
+    variant, _, tier = arg.partition("_")
+    if tier and tier not in TIERS:
+        sys.exit(f"段は {'/'.join(TIERS)} のどれか: {arg}")
+    out_dir = ROOT / "corpus" / arg / "files"
     out_dir.mkdir(parents=True, exist_ok=True)
     src = SRC if variant == "dirty" else ROOT / "build" / f"src_{variant}"  # 汚れなし版は build/src_clean
-    for path in sorted(src.glob("D*.md")):
-        meta, body = read_src(path)
-        fmt = meta["format"].split()[0]
-        name = f"{meta['doc_id']}_{meta['title']}"
-        name = re.sub(r"[（）()・\s/]", "", name)
-        if fmt == "docx":
-            to_docx(meta, body, out_dir / f"{name}.docx")
-        elif fmt == "pdf":
-            to_pdf(meta, body, out_dir / f"{name}.pdf")
-        elif fmt == "xlsx":
-            to_xlsx(meta, body, out_dir / f"{name}.xlsx")
-        elif fmt == "html":
-            to_html(meta, body, out_dir / f"{name}.html")
-        print(fmt, name)
+    paths = sorted(src.glob("D*.md"))
+    if tier:
+        # 足す文書は印の付いた原稿 (build/src_add) から、その版の文を選んで書き出したものを使う
+        subprocess.run([sys.executable, str(ROOT / "build" / "render_add.py")], check=True, stdout=subprocess.DEVNULL)
+        add = ROOT / "work" / "add" / variant
+        want = [add / f"D{n}.md" for n in TIERS[tier]]
+        missing = [p.name for p in want if not p.exists()]
+        if missing:
+            sys.exit(f"段 {tier} の文書がまだない: {' '.join(missing[:10])}{' …' if len(missing) > 10 else ''}")
+        paths += want
+    for path in paths:
+        convert(path, out_dir)
 
 
 if __name__ == "__main__":

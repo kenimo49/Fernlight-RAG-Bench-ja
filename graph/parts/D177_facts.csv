@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F17700,レンタル会議室費用の処理方法(2025年5月決定),支社総務担当が立て替え経費精算システムで処理,,2025-05-19,,D177議題1(決定),N_D177;N_DEPT_FUKUOKA;N_SYS_EX

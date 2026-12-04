@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F20800,福岡支社執務室のレイアウト変更の開始日,2024-09-17,,2024-09-17,,D208「日程」,N_D208;N_DEPT_FUKUOKA
+F20801,福岡支社のレイアウト変更後の会議室,位置・名称・予約方法に変更なし,,2024-09-17,,D208「会議室について」,N_D208

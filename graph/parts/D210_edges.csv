@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D210,OWNED_BY,N_DEPT_HRGA,D210,,,1
+N_D210,MENTIONS,N_TOPIC_FLUSHOT,D210,,,1
+N_D210,USES_SYSTEM,N_SYS_EX,D210,,,1

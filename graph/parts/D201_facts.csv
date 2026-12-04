@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F20100,内部監査の対象周期(経理部・法務コンプライアンス室),毎年度,,2021-04-01,,D201第4条・別表,N_D201_T1;N_DEPT_ACC;N_DEPT_LEGAL
+F20101,内部監査の対象周期(その他の部門),2年に1回,,2021-04-01,,D201第4条・別表,N_D201_T1

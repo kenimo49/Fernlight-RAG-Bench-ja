@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D238,OWNED_BY,N_DEPT_QA,D238,,,1
+N_D238,REFERS_TO,N_D238_T1,D238,,,1
+N_D238,APPLIES_TO,N_DEPT_PROD,D238,2025-08-01,2025-08-31,0

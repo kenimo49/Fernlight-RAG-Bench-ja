@@ -1,0 +1,3 @@
+node_id,kind,name,aliases,valid_from,valid_to
+N_D225,Document,ノキシタ管理者マニュアル(打刻端末の設定),,,
+N_SYS_PUNCH_READER,System,ノキシタ打刻リーダー,打刻端末,,

@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D149,OWNED_BY,N_DEPT_HRGA,D149,,,1
+N_D149,REFERS_TO,N_D11,D149,,,1
+N_D149,MENTIONS,N_TOPIC_SHAHO,D149,,,0

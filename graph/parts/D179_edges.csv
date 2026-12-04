@@ -1,0 +1,3 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D179,OWNED_BY,N_DEPT_PROD,D179,,,1
+N_D179,REFERS_TO,N_D30,D179,,,0

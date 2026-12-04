@@ -1,0 +1,3 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F24500,社内システム一覧(D245)の更新日,2025-08,,2025-08-01,,D245 更新履歴,N_D245
+F24501,Web会議システムの契約ライセンス数,150,ライセンス,,,D227 7節の汚れなし版と同じ値 (D227 の汚れあり版の 100 は正しいとしない),N_D245;N_SYS_WEBCONF

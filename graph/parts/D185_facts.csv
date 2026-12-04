@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F18500,フレックスタイム制試行の検討状況(2024年8月),継続検討中・未導入,,2024-08-01,,D185§8。試行は未実施,N_D185;N_DEPT_PROD

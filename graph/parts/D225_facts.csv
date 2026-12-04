@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F22500,ノキシタ打刻リーダーで対応する打刻方式,ICカード又はQRコード,,2025-07-01,,D225 1節。お客様向け製品の一例であり自社の運用ではない,N_D225;N_SYS_PUNCH_READER

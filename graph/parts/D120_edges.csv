@@ -1,0 +1,4 @@
+src,rel,dst,doc_id,valid_from,valid_to,explicit
+N_D120,OWNED_BY,N_DEPT_DEV1,D120,,,1
+N_D120,MENTIONS,N_TOPIC_AOBANO,D120,,,1
+N_D120,REFERS_TO,N_D28,D120,,,1

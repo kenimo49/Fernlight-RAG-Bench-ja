@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F15700,ハラスメント防止研修後アンケートの設問数,5,問,2025-10-01,,D157 5節,N_D157

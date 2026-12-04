@@ -1,0 +1,2 @@
+fact_id,subject,value,unit,valid_from,valid_to,source_rule,node_ids
+F11100,契約開始月の分散の検討方針(10月時点決定),新規契約は分散を維持し既存顧客への提案も営業部と検討,,2025-10-21,,D111議題1(決定)。当初案(新規契約のみ)は正解にしない,N_D111;N_DEPT_CS;N_DEPT_SALES
