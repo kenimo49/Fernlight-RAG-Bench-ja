@@ -74,6 +74,8 @@ def main():
                 d = load(a.name, run, v, m, qas, alts)
                 if d:
                     R[(run, v, m)] = d
+    if R:  # 測定のあとに足した問 (issue #4 の Q1401〜) は、回答のある測定だけで数える
+        ids = sorted(set(qas).intersection(*(set(d) for d in R.values())))
 
     def corr(v, m, mode, sub=ids):
         r1, r2 = R.get(("run1", v, m)), R.get(("run2", v, m))

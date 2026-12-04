@@ -73,7 +73,7 @@ ROWS = [
      "| `files/{alias,ver,table,rename,dup}/` | 汚れなし版に 1 種類の汚れだけを戻した版の原本 |\n"
      "| `files/<版>_add/` | 規模の段 M・L で足す文書 D101〜D250 の原本 |\n"
      "| config `corpus` | 原本から取り出したテキスト。split が版 (clean / dirty / alias / ver / table / rename / dup) と、その規模の段 (`dirty_m`・`dirty_l` など)。取り出し方の一例で、正解ではありません |\n"
-     "| config `queries` | 評価の質問。split test (367 問)・dev (24 問) |\n"
+     "| config `queries` | 評価の質問。split test (401 問)・dev (24 問) |\n"
      "| config `qrels` | BEIR 形式の正解の対応 (query-id, corpus-id = 文書 ID, score) |\n"
      "| config `facts` / `nodes` / `edges` | 事実の表と関係表 |"),
 ]

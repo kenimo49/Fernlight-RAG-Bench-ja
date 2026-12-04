@@ -21,6 +21,9 @@
   - S・M・L を同じ日に 5 方法 × 汚れあり・なし × 2 回測った ([results/scale.md](results/scale.md))。まるごと渡す方法は M まで入り、いちばん強いまま (汚れあり版 97.3% → 94.0%)。L は約 35 万トークンで Haiku の上限を超える。検索する方法は文書が増えるほど落ちる (hybrid 90.7% → 86.1% → 82.4%)
   - 足した文書のうち、よく聞かれる話題に別の値を持ち込むもの (強い NEAR、24 本・96 問) を `design/strong-near.tsv` に挙げ、その質問を除いた正答率も出す (`bench/analyze_scale.py`)
   - `bench/run.py` が回答のメールアドレスと作業ディレクトリを伏せるようにした。`claude -p` はアカウントのメールアドレスと作業ディレクトリをモデルに渡し、検索なしの回答に出ることがある。既存の結果には `bench/scrub_results.py` を使う
+- 「全部挙げる」質問を 34 問足した ([#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4))。`qa/test.jsonl` は 367 問 → 401 問 (Q1401〜Q1448 のうち 34 番号。既存の 367 問は変えていない)。答えが 5 項目以上・S の 3 本以上の文書に散らばり、足した文書 (D101〜D250) があっても変わらない集合を Claude が関係表と文書から選び (`qa/enum-candidates.jsonl`)、質問の文とキーを Kimi が書き (`bench/gen_enum.py`、`qa/gen_enum/`)、GPT が 3 回点検した (`results/judge_gpt_enum*/`)。点検を受けた直しは `qa/enum-edits.json`、落とした 14 組は `qa/rejected-enum.jsonl`。S・M・L で測った結果は [results/enum.md](results/enum.md) (`bench/analyze_enum.py`)
+  - 採点に、キーの再現率 (`key_recall`) と、挙げてはいけない値を挙げたか (`extra`) を足した。正答の規則は変えていない。`design/scoring.md` の enumerate の行を、適合率・再現率・F1 からこの 2 つに置き換えた
+  - `bench/analyze.py`・`bench/analyze_ablation.py` は、回答のある問だけで数えるようにした (既存の測定の数字は変わらない)
 
 ## v0.1.0 (2026-12-02)
 
