@@ -27,8 +27,8 @@ def correct(path, qas):
 
 def main():
     qas = {json.loads(l)["qa_id"]: json.loads(l) for l in (ROOT / "qa/test.jsonl").open(encoding="utf-8")}
-    ids = sorted(qas)
     base = {(v, m): correct(ROOT / f"results/measure1-run1/{v}/{m}.jsonl", qas) for v in ("clean", "dirty") for m in METHODS}
+    ids = sorted(set(qas) & set(base[("dirty", METHODS[0])]))  # 測定のあとに足した問 (issue #4) は数えない
     abl = {(k, m): correct(ROOT / f"results/measure2-run1/{k}/{m}.jsonl", qas) for k in KINDS for m in METHODS}
 
     print("# 測定 2: 汚れを 1 種類ずつ入れた版\n\n事前登録は PREREGISTRATION.md の「事前登録 2」。比べる相手は測定 1 の run1。1 回ずつ。\n")

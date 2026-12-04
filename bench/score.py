@@ -38,9 +38,18 @@ def score_answer(qa, ans):
     if "keys" not in qa["answer"]:
         ok = has(a, ABSTAIN + qa["answer"].get("abstain_alts", []))  # abstain_alts: その質問に限った断り方
         return {"correct": ok, "stale": False, "abstained": has(a, ABSTAIN)}
-    ok = all(has(a, alts) for alts in qa["answer"]["keys"])
+    hit = [has(a, alts) for alts in qa["answer"]["keys"]]
+    ok = all(hit)
     stale = (not ok) and any(has(a, alts) for alts in qa["answer"].get("stale", []))
-    return {"correct": ok, "stale": stale, "abstained": has(a, ABSTAIN)}
+    # key_recall: キーのうち回答に含まれた割合 (enumerate で一部だけ挙げた回答を見る。issue #4)
+    # extra: 挙げてはいけない値 (stale) を挙げたか。enumerate では正解でも数える (適合率の代わり)
+    # 正解のキーの部分にある語は数えない (「総務部」が「人事総務部」に含まれるなど)
+    rest = a
+    for alts in qa["answer"]["keys"]:
+        for x in sorted((norm(x) for x in alts), key=len, reverse=True):
+            rest = rest.replace(x, "")
+    extra = any(has(rest, alts) for alts in qa["answer"].get("stale", []))
+    return {"correct": ok, "stale": stale, "abstained": has(a, ABSTAIN), "key_recall": sum(hit) / len(hit), "extra": extra}
 
 
 _TEXT = {}
@@ -119,6 +128,9 @@ def main():
                 agg["recall"].append(rt["recall"])
                 agg["all"].append(rt["all"])
             agg[f"type:{qa['qtype']}"].append(s["correct"])
+            if qa["qtype"] == "enumerate":
+                agg["enum_recall"].append(s.get("key_recall", float(s["correct"])))
+                agg["enum_extra"].append(s.get("extra", False))
             for d in qa["dirt"]:
                 agg[f"dirt:{d}"].append(s["correct"])
             agg["wall"].append(r.get("wall_s", 0))
@@ -135,6 +147,11 @@ def main():
         al = f"{mean(g['all']):.2f}" if g["all"] else "-"
         print(f"| {m} | {sum(g['correct'])}/{len(g['correct'])} | {sum(g['stale'])} | {rec} | {al} | "
               f"{mean(g['wall']):.1f} | {mean(g['in']):.0f} | {sum(g['usd']):.3f} |")
+    if any(g["enum_recall"] for _, g in rows):
+        print("\n| enumerate | " + " | ".join(m for m, _ in rows) + " |")
+        print("|---|" + "---|" * len(rows))
+        print("| キーの再現率 | " + " | ".join(f"{mean(g['enum_recall']):.2f}" for _, g in rows) + " |")
+        print("| 挙げてはいけない値を挙げた | " + " | ".join(f"{sum(g['enum_extra'])}/{len(g['enum_extra'])}" for _, g in rows) + " |")
     keys = sorted({k for _, g in rows for k in g if k.startswith(("type:", "dirt:"))})
     print("\n| 区分 | " + " | ".join(m for m, _ in rows) + " |")
     print("|---|" + "---|" * len(rows))

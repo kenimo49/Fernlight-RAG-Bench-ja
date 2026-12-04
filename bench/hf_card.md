@@ -117,11 +117,11 @@ Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja / 
 | `files/{alias,ver,table,rename,dup}/` | 汚れなし版に 1 種類の汚れだけを戻した版の原本 |
 | `files/<版>_add/` | 規模の段 M・L で足す文書 D101〜D250 の原本 |
 | config `corpus` | 原本から取り出したテキスト。split が版 (clean / dirty / alias / ver / table / rename / dup) と、その規模の段 (`dirty_m`・`dirty_l` など)。取り出し方の一例で、正解ではありません |
-| config `queries` | 評価の質問。split test (367 問)・dev (24 問) |
+| config `queries` | 評価の質問。split test (401 問)・dev (24 問) |
 | config `qrels` | BEIR 形式の正解の対応 (query-id, corpus-id = 文書 ID, score) |
 | config `facts` / `nodes` / `edges` | 事実の表と関係表 |
 | `build/src_add/` | 規模の段 M・L で足す文書 150 本 (D101〜D250) の原稿。`python3 build/make_corpus.py dirty_m` で `corpus/dirty_m/` を作る ([規模の段](#規模の段-sml)) |
-| `qa/test.jsonl` | 評価の質問 367 問。社員の言葉で書いた質問・基準日・質問者・正解のキー・根拠の文字列・汚れのタグ |
+| `qa/test.jsonl` | 評価の質問 401 問 (v0.1.0 の 367 問と、[#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4) で足した「全部挙げる」34 問)。社員の言葉で書いた質問・基準日・質問者・正解のキー・根拠の文字列・汚れのタグ |
 | `qa/dev.jsonl` | 開発用の 24 問 (見本の 10 本だけで答えられる) |
 | `graph/` | 事実の表 (facts.csv 333 行) と関係表 (nodes.csv 253 / edges.csv 327)。採点と作問の専用で、グラフを使う方法の入力にはしない |
 | `design/` | 会社の設定、文書ごとの汚れの割り当て、汚れの台帳 (どこに、どの汚れを、どの質問のために入れたか)、データの形式、採点の規則 |
@@ -139,7 +139,7 @@ Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja / 
 | 複数か所 (multi_hop) | 108 | 「来月ロンドン出張なんですが、宿泊費っていくらまで出ますか?」(別表の額と、附則の「当分の間 8 割」を組み合わせる) |
 | 時点 (as_of) | 48 | 「3月末に出発した東京出張の日当、いくらで精算すればよかった?」 |
 | 答えがない (unanswerable) | 50 | 近い話題は文書にあるが、答えは書かれていない |
-| 全部挙げる (enumerate) | 15 | 「出張関係で、所属長の承認だけでは済まないケースを全部教えて」 |
+| 全部挙げる (enumerate) | 15 + 34 | 「出張関係で、所属長の承認だけでは済まないケースを全部教えて」。v0.1.0 の 15 問に、答えが 5 項目以上・3 本以上の文書に散らばる 34 問 (Q1401〜) を足した |
 
 質問者 (所属・役職・勤務地) と基準日を質問と一緒に渡します。正解は「回答に必ず含まれる語」のキーで規則により採点し、根拠は「文書 ID + 根拠の文字列」で持つので、チャンクの切り方が違う方法どうしでも比べられます。
 
@@ -190,6 +190,22 @@ S は全文書をまるごと渡せる規模なので、文書を足して、ま
 - まるごと渡す方法は、入る限りはいちばん強いままでした。L は Haiku の入力の上限 (20 万トークン) を超えて渡せません
 - 検索する方法は、文書が増えるほど落ちます。よく聞かれる話題に別の値を持ち込む文書 (強い NEAR) に当たる質問を除いても、落ち方は大きくは変わりませんでした
 - 汚れなし版でも同じ傾向です。測定 1 の表とは数え方 (2 回とも正解した割合と、2 回の平均) が違います
+
+### 「全部挙げる」の新しい問
+
+v0.1.0 の「全部挙げる」15 問は、上位 5 件に答えが収まる問が多く、検索する方法でもほぼ満点でした。答えが 5 項目以上 (中央値 6)・3 本以上の文書に散らばる問を 34 問足して測りました。正解の集合は足した文書があっても変わらないように範囲を決め、質問の文は Kimi が書き、正解は GPT が点検しました。作り方と結果の詳細は [results/enum.md](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/blob/main/results/enum.md)。
+
+**汚れあり版の正答率** (Claude Haiku、2 回の平均、2026-12-04)
+
+| 方法 | 新しい 34 問 S | M | L | 既存の 15 問 S | 上位 5 件に根拠が全部そろう (新しい問 / 既存の問、S) |
+|---|---|---|---|---|---|
+| 全文書をまるごと渡す | 54.4% | 44.1% | 入らない | 96.7% | - |
+| BM25 + ベクトル + rerank | 29.4% | 26.5% | 23.5% | 96.7% | 13% / 93% |
+| BM25 | 16.2% | 16.2% | 11.8% | 86.7% | 7% / 87% |
+| ベクトル検索 | 13.2% | 16.2% | 11.8% | 40.0% | 3% / 33% |
+
+- 正答は、キーを全部回答に含めたときだけ正解です。一部だけ挙げた回答は、キーの再現率 (まるごと渡す方法で 0.88、hybrid で 0.71) で見られます
+- 34 問なので、1 つの方法の正答率の 95% 区間は ±15 ポイントほどです。S・M・L の正答の差は言えません
 
 ## Hugging Face での読み込み
 
@@ -261,7 +277,7 @@ python3 bench/extract.py dirty_l
 - 作る側・解く側・判定する側が 2 系統に寄っています。文書の原稿は Claude (見本 10 本は Claude Opus 5.5、残り 64 本は Claude Sonnet 5)、質問は Kimi (kimi-k3.1-pro-highspeed)、質問の誤りの判定は Claude Opus 5.5、回答は Claude Haiku 4.5 です。Claude の系統で測った数字が有利・不利に出ている可能性があります ([#1](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/1))
 - 汚れの配分は公開されている規程 34 本と導入記事 29 本の調査に合わせましたが、公開される文書に偏った調査です。社内にしかない文書の汚れ方は分かっていません
 - 会社は日本の IT 企業 1 社 (従業員 312 名、受託開発と自社 SaaS) だけです。業種・規模・文書の文化が違う会社の文書は入っていません
-- 「全部挙げる」質問は 15 問と少なく、易しい側に寄っています ([#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4))
+- 「全部挙げる」質問は、v0.1.0 の 15 問が易しい側に寄っていたので 34 問を足しました。足した問も、種類ごとの数は 1〜13 問と少なく、方向を見る程度です ([#4](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/4)、[results/enum.md](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/blob/main/results/enum.md))
 
 ## 回答の条件 (測定 1・測定 2)
 
@@ -324,6 +340,8 @@ Hugging Face の `qrels` (BEIR 形式) は、`qa/test.jsonl` の `evidence` に�
 A Japanese dataset for diagnosing where RAG systems fail on messy internal company documents. It contains 74 internal documents (Word, Excel, PDF, intranet HTML) of a fictional company, "Fernlight Inc.", in a **clean** version and a **dirty** version with realistic defects: outdated and current versions side by side, aliases and in-house abbreviations, renamed departments, information only in tables, contradicting FAQs, and near-duplicate documents. The same 367 questions, written in employees' casual language, are scored on both versions, so you can see which method breaks on which defect. Defect types and their frequency follow a survey of 34 publicly available Japanese regulations and 29 published reports on in-house RAG deployments.
 
 The documents also come in three scale tiers with the same questions: S (74 documents, ~90k characters), M (134, ~195k) and L (224, ~381k). Full-context fits up to M and stays the most accurate there; L exceeds Haiku's 200k-token input limit. Retrieval methods lose accuracy as the corpus grows (hybrid on the dirty version: 90.7% → 86.1% → 82.4%).
+
+34 harder "list all" questions were added (answers of 5+ items spread over 3+ documents). On these, full-context answers 54% correctly and hybrid retrieval 29% (dirty, tier S), compared with 97% for both on the original 15 list-all questions; the top 5 retrieved chunks contain all the evidence for only 13% of them.
 
 With Claude Haiku as the answerer, accuracy dropped from clean to dirty by 7.4 points for vector search (p=.001), 4.9 for BM25 (p=.005), 1.6 for BM25+vector+rerank (n.s.), and 2.5 for full-context (p=.06). Retrieval recall did not drop; the losses came from answering with outdated or near-duplicate passages.
 
