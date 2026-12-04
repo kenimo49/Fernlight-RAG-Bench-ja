@@ -25,6 +25,17 @@ ROOT = Path(__file__).resolve().parent.parent
 FIRST = 1401
 
 
+# 候補を作ったときの 7 種類 (category_fine) を、どれも 5 問以上になる 4 種類にまとめる (issue #10)
+CATEGORY = {
+    "承認・条件": "承認・条件",
+    "システム・手続き": "システム・手続き",
+    "部署・窓口": "部署・拠点",
+    "拠点・場所": "部署・拠点",
+    "期限・金額": "期限・金額・改正・例外",
+    "改正・経緯": "期限・金額・改正・例外",
+    "例外・読み替え": "期限・金額・改正・例外",
+}
+
 def apply_edit(q, ed):
     """qa/enum-edits.json の直しを Kimi の出力に当てる (GPT の点検を受けて Claude が直した分)"""
     if not ed:
@@ -124,7 +135,8 @@ def main():
                "answer": {"keys": kept, "stale": q.get("answer", {}).get("stale", []), "text": q.get("answer", {}).get("text", "")},
                "evidence": ev, "origin": "kimi", "source_doc": ev[0]["doc_id"] if ev else None,
                "why_unique": q.get("why_unique", ""), "flags": flags,
-               "enum": {"cid": c["cid"], "category": c["category"], "docs": sorted({e["doc_id"] for e in ev})}}
+               "enum": {"cid": c["cid"], "category": CATEGORY[c["category"]], "category_fine": c["category"],
+                        "docs": sorted({e["doc_id"] for e in ev})}}
         if clean_ev != ev:
             flags.append("汚れなし版に根拠がない" if not clean_ok else "汚れなし版は根拠の文字列が違う")
             rec["evidence_by_variant"] = {"clean": clean_ev if clean_ok else None}

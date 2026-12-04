@@ -78,22 +78,23 @@ def main():
                 ext.append(f"{sum(v['extra'] for r in rs for v in r.values())}/{sum(len(r) for r in rs)}" if rs else "-")
             print(f"| {NAMES[m]} | " + " | ".join(rec + ext) + " |")
         print()
-    print("## 種類ごとの正答 (汚れあり版、S と L)\n")
     cats = defaultdict(set)
     for q in qas.values():
         cats[q["enum"]["category"]].add(q["qa_id"])
-    print("| 種類 | 問 | " + " | ".join(f"{NAMES[m]} S | L" for m in METHODS if m != "none") + " |")
-    print("|---|---|" + "---|---|" * (len(METHODS) - 1))
-    for c, ids in sorted(cats.items(), key=lambda x: -len(x[1])):
-        row = []
-        for m in METHODS:
-            if m == "none":
-                continue
-            for suf in ("", "_l"):
-                rs = runs_of(a.name, "dirty" + suf, m, qas)
-                row.append(f"{100 * stat(rs, 'correct', ids):.0f}%" if rs else "入らない")
-        print(f"| {c} | {len(ids)} | " + " | ".join(row) + " |")
-
+    for base in ("dirty", "clean"):
+        print(f"## 種類ごとの正答 ({'汚れあり' if base == 'dirty' else '汚れなし'}版、S と L)\n")
+        print("| 種類 | 問 | " + " | ".join(f"{NAMES[m]} S | L" for m in METHODS if m != "none") + " |")
+        print("|---|---|" + "---|---|" * (len(METHODS) - 1))
+        for c, ids in sorted(cats.items(), key=lambda x: -len(x[1])):
+            row = []
+            for m in METHODS:
+                if m == "none":
+                    continue
+                for suf in ("", "_l"):
+                    rs = runs_of(a.name, base + suf, m, qas)
+                    row.append(f"{100 * stat(rs, 'correct', ids):.0f}%" if rs else "入らない")
+            print(f"| {c} | {len(ids)} | " + " | ".join(row) + " |")
+        print()
 
 if __name__ == "__main__":
     main()
