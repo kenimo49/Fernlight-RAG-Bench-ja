@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "このデータセットを使ったときは、次のように引用してください。"
 title: "Fernlight-RAG-Bench-ja: 架空企業の社内文書で RAG の弱点を診断する日本語データセット"
-version: "0.1.0"
-date-released: "2026-12-02"
+version: "0.2.0"
+date-released: "2026-12-04"
 authors:
   - family-names: "Imoto"
     given-names: "Ken"

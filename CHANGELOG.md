@@ -1,13 +1,18 @@
 # 変更履歴
 
-## 未公開 (main)
+## v0.2.0 (2026-12-04)
 
-文書 1 本 (D39) と質問 3 問の正解を直した ([#1](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/1))。関係表は v0.1.0 から変えていない。qrels は Q1293 の根拠を 1 か所足した分だけ変わる (公開済みのデータはまだ作り直していない)。
+v0.1.0 のあとに見つかった誤りを直し、規模の段と「全部挙げる」質問を足した。GitHub と Hugging Face で同じ版。
+
+- 中身: 文書 1 本 (D39) と質問 3 問の正解を直した (#1)。規模の段 M・L を足した (#3)。質問は 367 問 → 401 問 (#4)。qrels に版ごとの split `dirty`・`clean` を足した (#2 の前半)。関係表は v0.1.0 から変えていない。split `qrels/test` は v0.1.0 の作り方のまま、Q1293 の根拠を 1 か所足した分だけ変わる
+- 入れていないもの: 同じ値を書いた別の文書の qrels (#2 の後半、候補を確かめてから次の版で)、1 種類ずつの汚れの版の M・L の測定、「全部挙げる」の問の追加 (34 問のまま)
+- `qa/test.jsonl` の sha256 は `f8fbd5b4…` (401 問)
+
 
 - README に「用途と偏り」「回答の条件」「qrels の作り方」「引用 (BibTeX)」の節を足した。Hugging Face のカードにも同じ節が入る
 - 事前登録に、消えた commit と質問の sha256 の対応を追記した
 - この変更履歴を作った
-- qrels の取りこぼしと版の区別 ([#2](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/2)): qrels に split `dirty`・`clean` を足す仕組みを入れた (`test` は v0.1.0 のまま)。同じ事実を書いた別の箇所の候補を作る `bench/alt_evidence.py` を足し、採点が代わりの根拠も数えるようにした (`--no-alt` で v0.1.0 の採点)。候補 901 件 (180 問) の確認は #1 の仕組みで行う。公開済みのデータはまだ作り直していない
+- qrels の取りこぼしと版の区別 ([#2](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/2)): qrels に split `dirty`・`clean` を足す仕組みを入れた (`test` は v0.1.0 のまま)。同じ事実を書いた別の箇所の候補を作る `bench/alt_evidence.py` を足し、採点が代わりの根拠も数えるようにした (`--no-alt` で v0.1.0 の採点)。候補 901 件 (180 問) の確認は #1 の仕組みで行う
 - 質問の検証を Claude 以外の系統でも行った ([#1](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/1))。Kimi (kimi-k3.1-pro) に全文書をまるごと渡して全問を解かせ (`bench/solve_full.py`、`results/check_kimi/`)、Haiku・Kimi のどちらかが正解と食い違った問、v0.1.0 で「キーが狭いだけ」とした問、全モデルが一致した問から無作為に 30 問を、GPT (gpt-6.2-sol) が判定した (`bench/judge_answers.py`、`bench/judge/`、`results/judge_gpt/`)。汚れあり版 86 問・汚れなし版 77 問。同じ問を Kimi も判定した (`results/judge_kimi/`)
   - 回答の判定の一致は 83% (κ=0.62)。正解の判定は 84% (κ=0.07) で、質問を作った Kimi は 163 問中 162 問を「正しい」とし、確かめ役にならなかった
   - 「50 問を人が判定して一致率を出す」は、判定役 2 人の一致率と食い違いの人による裁定に置き換えた。理由は `design/scoring.md` の追記
@@ -17,7 +22,7 @@
   - Q1293: 設定が未完了なら原則つなげないが、海外出張中など初回設定が難しい事情があり許可を得れば 2024年12月31日まで旧VPN に接続できる例外 (D59) を正解に入れた。キーに「12月31日」を足した
   - Q1002・Q1034: 説明文が汚れあり版の文書を前提にしていたので、どちらの版でも成り立つ書き方にした。キーは変えていない
 - 測定 1 を測り直した ([results/measure1-v3.md](results/measure1-v3.md))。修正が効く 8 問だけを同じ条件で解き直し、残りは v2 の回答を使った。主な結論は変わらず、変わったのは汚れあり版の hybrid (86.9% → 87.5%) だけ
-- 規模の段 M・L を足した ([#3](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/3))。文書 150 本 (D101〜D250) を 7 版すべてで足し、M (134 本・約 20 万字) と L (224 本・約 38 万字) にした。既存の文書・質問・正解は変えていない。足した文書は既存の 367 問との突き合わせ (`bench/check_add.py`) と Opus の点検を通した。原稿は `build/src_add/`、作り方は `design/scale-plan.md`、版は `python3 build/make_corpus.py dirty_m` で作る (`corpus/*_m`・`*_l` は git に入れない)。Hugging Face では config `corpus` の split `<版>_m`・`<版>_l` と、足した文書の原本 `files/<版>_add/` で配る (公開済みのデータはまだ作り直していない)
+- 規模の段 M・L を足した ([#3](https://github.com/kenimo49/Fernlight-RAG-Bench-ja/issues/3))。文書 150 本 (D101〜D250) を 7 版すべてで足し、M (134 本・約 20 万字) と L (224 本・約 38 万字) にした。既存の文書・質問・正解は変えていない。足した文書は既存の 367 問との突き合わせ (`bench/check_add.py`) と Opus の点検を通した。原稿は `build/src_add/`、作り方は `design/scale-plan.md`、版は `python3 build/make_corpus.py dirty_m` で作る (`corpus/*_m`・`*_l` は git に入れない)。Hugging Face では config `corpus` の split `<版>_m`・`<版>_l` と、足した文書の原本 `files/<版>_add/` で配る 
   - S・M・L を同じ日に 5 方法 × 汚れあり・なし × 2 回測った ([results/scale.md](results/scale.md))。まるごと渡す方法は M まで入り、いちばん強いまま (汚れあり版 97.3% → 94.0%)。L は約 35 万トークンで Haiku の上限を超える。検索する方法は文書が増えるほど落ちる (hybrid 90.7% → 86.1% → 82.4%)
   - 足した文書のうち、よく聞かれる話題に別の値を持ち込むもの (強い NEAR、24 本・96 問) を `design/strong-near.tsv` に挙げ、その質問を除いた正答率も出す (`bench/analyze_scale.py`)
   - `bench/run.py` が回答のメールアドレスと作業ディレクトリを伏せるようにした。`claude -p` はアカウントのメールアドレスと作業ディレクトリをモデルに渡し、検索なしの回答に出ることがある。既存の結果には `bench/scrub_results.py` を使う
