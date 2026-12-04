@@ -90,7 +90,7 @@ configs:
 
 # Fernlight-RAG-Bench-ja
 
-架空企業の社内文書で RAG の弱点を診断する日本語データセット (v0.1)
+架空企業の社内文書で RAG の弱点を診断する日本語データセット (v0.2)
 
 Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja / 紹介ページ: https://kenimoto.dev/ja/products/fernlight-rag-bench-ja/
 
@@ -301,7 +301,9 @@ Hugging Face の `qrels` (BEIR 形式) は、`qa/test.jsonl` の `evidence` に�
 - 質問を作るときに根拠にした文書だけが正解です。同じ値を書いた別の文書 (例: 議事録の決定と、それを取り込んだ規程の別表) を取ってきた方法は、正しく答えても再現率が低く出ます
 - 汚れあり版の根拠です。汚れなし版で根拠の文字列が無くなる質問が 83 問あります。汚れなし版の検索を採点するときは、`queries` の `evidence_clean_available` が false の質問を外すか、`evidence_clean` を使ってください (GitHub の `bench/score.py` は外しています)
 
-次の版では、`qrels` に split `dirty` と `clean` を足します。版ごとの根拠で作り、その版に根拠の無い質問は行を持ちません。split `test` は v0.1.0 と同じ形で残します。同じ事実を書いた別の箇所 (`qa/test-alt-evidence.jsonl`) も、確かめたものから `dirty` と `clean` に入れます。候補は `bench/alt_evidence.py` で作ります。`bench/score.py` と `bench/analyze.py` に `--no-alt` を付けると、v0.1.0 と同じ採点になります。
+v0.2.0 から、`qrels` に split `dirty` と `clean` があります。版ごとの根拠で作り、その版に根拠の無い質問は行を持ちません。split `test` は v0.1.0 と同じ形 (根拠を作った文書だけ、版を分けない) で残しています。
+
+1 つ目の注意 (同じ値を書いた別の文書) は、v0.2.0 ではまだ直していません。候補は `bench/alt_evidence.py` で作れますが、確かめ終えていないので `dirty`・`clean` にも入れていません。確かめたものは `qa/test-alt-evidence.jsonl` に書き、次の版で `dirty`・`clean` に足します。`bench/score.py` と `bench/analyze.py` はこのファイルがあれば代わりの根拠も数え、`--no-alt` を付けると v0.1.0 と同じ採点になります。
 
 ## 引用
 
@@ -310,7 +312,7 @@ Hugging Face の `qrels` (BEIR 形式) は、`qa/test.jsonl` の `evidence` に�
   author       = {Imoto, Ken},
   title        = {Fernlight-RAG-Bench-ja: 架空企業の社内文書で RAG の弱点を診断する日本語データセット},
   year         = {2026},
-  version      = {0.1.0},
+  version      = {0.2.0},
   howpublished = {\url{https://github.com/kenimo49/Fernlight-RAG-Bench-ja}},
   note         = {Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja}
 }
@@ -322,8 +324,9 @@ Hugging Face の `qrels` (BEIR 形式) は、`qa/test.jsonl` の `evidence` に�
 
 | 版 | 中身 |
 |---|---|
-| v0.1 (いま) | 文書 74 本 × 汚れなし・汚れあり・1 種類ずつ、質問 367 問、測定 2 回分 |
-| v0.2 | わかっている問題 (issue #1〜#4) を直す: 別系統のモデルでの質問の検証、qrels の取りこぼし、規模の段 (約 9 万字・20 万字・40 万字)、「全部挙げる」質問の追加 |
+| v0.1 | 文書 74 本 × 汚れなし・汚れあり・1 種類ずつ、質問 367 問、測定 2 回分 |
+| v0.2 (いま) | 別系統のモデルでの質問の検証と修正 (#1)、qrels の版ごとの split (#2 の前半)、規模の段 S・M・L (約 9 万字・20 万字・38 万字、#3)、「全部挙げる」質問 34 問 (#4、#10) |
+| v0.3 | qrels の取りこぼし (同じ値を書いた別の文書) を確かめて足す (#2 の後半) |
 | v1.0 | 人が読んで直した質問、汚れごとの質問の追加 |
 | v1.x 読み込みの段 | 同じ文書のスキャン版・画像の表・透かし・フォントの揺れ。読み取りツールを比べる |
 
