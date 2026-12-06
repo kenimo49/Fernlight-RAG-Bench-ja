@@ -1,5 +1,9 @@
 # 変更履歴
 
+## 未公開
+
+- 小さいローカルモデルと翻訳をはさむ構成の測定を足した (`bench/run_local.py`、[results/translate-test.md](results/translate-test.md))。データは変えていない
+
 ## v0.2.0 (2026-12-04)
 
 v0.1.0 のあとに見つかった誤りを直し、規模の段と「全部挙げる」質問を足した。GitHub と Hugging Face で同じ版。
