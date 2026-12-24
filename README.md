@@ -2,7 +2,7 @@
 
 架空企業の社内文書で RAG の弱点を診断する日本語データセット (v0.2)
 
-Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja / 紹介ページ: https://kenimoto.dev/ja/products/fernlight-rag-bench-ja/
+Hugging Face: https://huggingface.co/datasets/kenimo49/Fernlight-RAG-Bench-ja / 紹介ページ (汚れの有無で答えがどう崩れるかの実測): [kenimoto.dev/ja/products/fernlight-rag-bench-ja/](https://kenimoto.dev/ja/products/fernlight-rag-bench-ja/?utm_source=github&utm_medium=readme&utm_campaign=fernlight-rag-bench-ja)
 
 ![ファーンライト株式会社の関係表 (部署・文書・条・社内システムのつながり 176 ノード)](docs/hero.jpg)
 
